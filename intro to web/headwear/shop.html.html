@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LUSTROUS | Shop</title>
+    <title>LUSTROUS | Headwear</title>
 
     <style>
       * {
@@ -178,7 +178,7 @@
         color: black;
       }
 
-      .add-cart:hover {
+      .add-cart:not(:disabled):hover {
         background: #eee;
       }
 
@@ -188,8 +188,13 @@
         color: white;
       }
 
-      .buy-now:hover {
+      .buy-now:not(:disabled):hover {
         background: #444;
+      }
+
+      .product-buttons button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
       }
 
       /* footer */
@@ -242,8 +247,8 @@
   <body>
     <!-- header -->
     <header>
-      <a href="index.html" class="back-link">← HOME</a>
-      <a href="index.html" class="logo">LUSTROUS</a>
+      <a href="../index.html" class="back-link">← HOME</a>
+      <a href="../index.html" class="logo">LUSTROUS</a>
 
       <div class="cart">BAG: <span id="cart-count">0</span></div>
     </header>
@@ -252,16 +257,17 @@
     <section class="products-section">
       <div class="products-heading">
         <p>CURATED FOR YOUR EXPRESSION</p>
-        <h1>AVAILABLE ITEMS</h1>
+        <h1>HEADWEAR</h1>
+        <p style="margin-top: 15px; letter-spacing: 1px; color: #555;">Browse the collection. Online ordering is not available yet.</p>
       </div>
 
       <div class="product-grid">
         <!-- product 1 -->
         <div class="product-card">
-          <a href="product1.html" style="text-decoration: none; color: black">
+          <div>
             <div class="product-image">
               <img src="assets/images/bonnet1.png" alt="Black Lolita Bonnet" />
-              <span class="preview">VIEW PRODUCT</span>
+
             </div>
 
             <div class="product-info">
@@ -269,14 +275,14 @@
               <p>HEADDRESSES</p>
               <div class="price">₱1,250.00</div>
             </div>
-          </a>
+          </div>
 
           <div class="product-buttons">
-            <button class="add-cart" onclick="addToCart('Black Lolita Bonnet')">
+            <button class="add-cart" type="button" disabled>
               ADD TO CART
             </button>
 
-            <button class="buy-now" onclick="buyNow('product1.html')">
+            <button class="buy-now" type="button" disabled>
               BUY NOW
             </button>
           </div>
@@ -284,10 +290,10 @@
 
         <!-- product 2 -->
         <div class="product-card">
-          <a href="product2.html" style="text-decoration: none; color: black">
+          <div>
             <div class="product-image">
               <img src="assets/images/hp1.png" alt="Ribbon Lolita Bonnet" />
-              <span class="preview">VIEW PRODUCT</span>
+
             </div>
 
             <div class="product-info">
@@ -295,14 +301,14 @@
               <p>HEADDRESSES</p>
               <div class="price">₱1,450.00</div>
             </div>
-          </a>
+          </div>
 
           <div class="product-buttons">
-            <button class="add-cart" onclick="addToCart('Bow Lolita Bonnet')">
+            <button class="add-cart" type="button" disabled>
               ADD TO CART
             </button>
 
-            <button class="buy-now" onclick="buyNow('product2.html')">
+            <button class="buy-now" type="button" disabled>
               BUY NOW
             </button>
           </div>
@@ -310,10 +316,10 @@
 
         <!-- product 3 -->
         <div class="product-card">
-          <a href="product3.html" style="text-decoration: none; color: black">
+          <div>
             <div class="product-image">
               <img src="assets/images/hp2.png" alt="Bat Headdress" />
-              <span class="preview">VIEW PRODUCT</span>
+
             </div>
 
             <div class="product-info">
@@ -321,14 +327,14 @@
               <p>HEADDRESSES</p>
               <div class="price">₱1000.00</div>
             </div>
-          </a>
+          </div>
 
           <div class="product-buttons">
-            <button class="add-cart" onclick="addToCart('Bat Headdress')">
+            <button class="add-cart" type="button" disabled>
               ADD TO CART
             </button>
 
-            <button class="buy-now" onclick="buyNow('product3.html')">
+            <button class="buy-now" type="button" disabled>
               BUY NOW
             </button>
           </div>
@@ -336,10 +342,10 @@
 
         <!-- product 4 -->
         <div class="product-card">
-          <a href="product4.html" style="text-decoration: none; color: black">
+          <div>
             <div class="product-image">
               <img src="assets/images/hp3.png" alt="Black Lace Headband" />
-              <span class="preview">VIEW PRODUCT</span>
+
             </div>
 
             <div class="product-info">
@@ -347,14 +353,14 @@
               <p>HEADDRESSES</p>
               <div class="price">₱650.00</div>
             </div>
-          </a>
+          </div>
 
           <div class="product-buttons">
-            <button class="add-cart" onclick="addToCart('Mini Top Hat')">
+            <button class="add-cart" type="button" disabled>
               ADD TO CART
             </button>
 
-            <button class="buy-now" onclick="buyNow('product4.html')">
+            <button class="buy-now" type="button" disabled>
               BUY NOW
             </button>
           </div>
@@ -362,10 +368,10 @@
 
         <!-- product 5 -->
         <div class="product-card">
-          <a href="product5.html" style="text-decoration: none; color: black">
+          <div>
             <div class="product-image">
               <img src="assets/images/hp4.png" alt="Pink Ribbon Hair Clips" />
-              <span class="preview">VIEW PRODUCT</span>
+
             </div>
 
             <div class="product-info">
@@ -373,14 +379,14 @@
               <p>HEADDRESSES</p>
               <div class="price">₱450.00</div>
             </div>
-          </a>
+          </div>
 
           <div class="product-buttons">
-            <button class="add-cart" onclick="addToCart('GINGHAM BONNET')">
+            <button class="add-cart" type="button" disabled>
               ADD TO CART
             </button>
 
-            <button class="buy-now" onclick="buyNow('product5.html')">
+            <button class="buy-now" type="button" disabled>
               BUY NOW
             </button>
           </div>
@@ -388,10 +394,10 @@
 
         <!-- product 6 -->
         <div class="product-card">
-          <a href="product6.html" style="text-decoration: none; color: black">
+          <div>
             <div class="product-image">
               <img src="assets/images/hp5.png" alt="gingham bonnet" />
-              <span class="preview">VIEW PRODUCT</span>
+
             </div>
 
             <div class="product-info">
@@ -399,14 +405,14 @@
               <p>HEADDRESSES</p>
               <div class="price">₱750.00</div>
             </div>
-          </a>
+          </div>
 
           <div class="product-buttons">
-            <button class="add-cart" onclick="addToCart('GINGHAM BONNET')">
+            <button class="add-cart" type="button" disabled>
               ADD TO CART
             </button>
 
-            <button class="buy-now" onclick="buyNow('product6.html')">
+            <button class="buy-now" type="button" disabled>
               BUY NOW
             </button>
           </div>
@@ -414,10 +420,10 @@
 
         <!-- product 7 -->
         <div class="product-card">
-          <a href="product7.html" style="text-decoration: none; color: black">
+          <div>
             <div class="product-image">
               <img src="assets/images/hp6.png" alt="veil" />
-              <span class="preview">VIEW PRODUCT</span>
+
             </div>
 
             <div class="product-info">
@@ -425,17 +431,14 @@
               <p>HEADDRESSES</p>
               <div class="price">₱550.00</div>
             </div>
-          </a>
+          </div>
 
           <div class="product-buttons">
-            <button
-              class="add-cart"
-              onclick="addToCart('Black Bonnet with Veil')"
-            >
+            <button class="add-cart" type="button" disabled>
               ADD TO CART
             </button>
 
-            <button class="buy-now" onclick="buyNow('product7.html')">
+            <button class="buy-now" type="button" disabled>
               BUY NOW
             </button>
           </div>
@@ -443,10 +446,10 @@
 
         <!-- product 8 -->
         <div class="product-card">
-          <a href="product8.html" style="text-decoration: none; color: black">
+          <div>
             <div class="product-image">
               <img src="assets/images/hp7.png" alt="White Lace Bonnet" />
-              <span class="preview">VIEW PRODUCT</span>
+
             </div>
 
             <div class="product-info">
@@ -454,14 +457,14 @@
               <p>HEADDRESSES</p>
               <div class="price">₱1,350.00</div>
             </div>
-          </a>
+          </div>
 
           <div class="product-buttons">
-            <button class="add-cart" onclick="addToCart('White Lace Bonnet')">
+            <button class="add-cart" type="button" disabled>
               ADD TO CART
             </button>
 
-            <button class="buy-now" onclick="buyNow('product8.html')">
+            <button class="buy-now" type="button" disabled>
               BUY NOW
             </button>
           </div>
@@ -469,10 +472,10 @@
 
         <!-- product 9 -->
         <div class="product-card">
-          <a href="product9.html" style="text-decoration: none; color: black">
+          <div>
             <div class="product-image">
               <img src="assets/images/hp8.png" alt="Pearl Hair Accessories" />
-              <span class="preview">VIEW PRODUCT</span>
+
             </div>
 
             <div class="product-info">
@@ -480,17 +483,14 @@
               <p>HEADDRESSES</p>
               <div class="price">₱850.00</div>
             </div>
-          </a>
+          </div>
 
           <div class="product-buttons">
-            <button
-              class="add-cart"
-              onclick="addToCart('Blue Ribbon Headdress')"
-            >
+            <button class="add-cart" type="button" disabled>
               ADD TO CART
             </button>
 
-            <button class="buy-now" onclick="buyNow('product9.html')">
+            <button class="buy-now" type="button" disabled>
               BUY NOW
             </button>
           </div>
@@ -498,10 +498,10 @@
 
         <!-- product 10 -->
         <div class="product-card">
-          <a href="product10.html" style="text-decoration: none; color: black">
+          <div>
             <div class="product-image">
               <img src="assets/images/hp9.png" alt="Blue headdress" />
-              <span class="preview">VIEW PRODUCT</span>
+
             </div>
 
             <div class="product-info">
@@ -509,17 +509,14 @@
               <p>HEADDRESSES</p>
               <div class="price">₱1,100.00</div>
             </div>
-          </a>
+          </div>
 
           <div class="product-buttons">
-            <button
-              class="add-cart"
-              onclick="addToCart('White and Gold Mini Tophat')"
-            >
+            <button class="add-cart" type="button" disabled>
               ADD TO CART
             </button>
 
-            <button class="buy-now" onclick="buyNow('product10.html')">
+            <button class="buy-now" type="button" disabled>
               BUY NOW
             </button>
           </div>
