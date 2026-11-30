@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUSTROUS</title>
+
+  <style>
+   /* general */
+   * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+   }
+
+   html {
+    scroll-behavior: smooth;
+   }
+
+   body {
+    font-family: Arial, sans-serif;
+    background: white;
+    overflow-x: hidden;
+   }
+
+   /* header */
+   header {
+    height: 90px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 55px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    background: transparent;
+   }
+
+   /* left section */
+   .left-section {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+   }
+
+   /* spinning star */
+   .star-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+   }
+
+   .star-button img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    animation: spin 5s linear infinite;
+   }
+
+   @keyframes spin {
+    from {
+     transform: rotate(0deg);
+    }
+
+    to {
+     transform: rotate(360deg);
+    }
+   }
+
+   /* left nav */
+   .left-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+   }
+
+   .left-nav a {
+    text-decoration: none;
+    color: black;
+    font-size: 14px;
+    transition: 0.3s;
+   }
+
+   .left-nav a:hover {
+    opacity: 0.5;
+   }
+
+   /* center */
+   .logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: "Times New Roman", serif;
+    font-size: 36px;
+    font-weight: bold;
+    color: black;
+    white-space: nowrap;
+    letter-spacing: -1px;
+   }
+
+   /* right section*/
+   .right-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+   }
+
+   .product-name {
+    font-size: 12px;
+    color: black;
+    white-space: nowrap;
+   }
+
+   /* icons on da right */
+   .right-icons {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+   }
+
+   .right-icons button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    position: relative;
+   }
+
+   .right-icons svg {
+    width: 23px;
+    height: 23px;
+    stroke: black;
+    stroke-width: 1.5;
+    fill: none;
+   }
+
+   /* shopping bag number */
+   .bag-count {
+    position: absolute;
+    font-size: 10px;
+    top: 5px;
+    left: 8px;
+    color: black;
+   }
+
+   /* search */
+   .search-form {
+    display: flex;
+    align-items: center;
+   }
+
+   .search-form input {
+    width: 0;
+    opacity: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    transition: 0.3s;
+    font-size: 13px;
+   }
+
+   .search-form:focus-within input {
+    width: 120px;
+    opacity: 1;
+    border-bottom: 1px solid black;
+   }
+
+   .search-form button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+   }
+
+   .search-form svg {
+    width: 22px;
+    height: 22px;
+    stroke: black;
+    fill: none;
+    stroke-width: 1.5;
+   }
+
+   /* side panel */
+   .side-panel {
+    position: fixed;
+    top: 0;
+    left: -320px;
+    width: 300px;
+    height: 100vh;
+    background: white;
+    z-index: 30;
+    padding: 40px 30px;
+    transition: left 0.45s ease;
+    box-shadow: 5px 0 20px rgba(0, 0, 0, 0.08);
+   }
+
+   .side-panel.open {
+    left: 0;
+   }
+
+   .close-panel {
+    background: none;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+    margin-bottom: 80px;
+   }
+
+   .side-panel nav {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+   }
+
+   .side-panel nav a {
+    font-size: 23px;
+    color: black;
+    text-decoration: none;
+    transition: opacity 0.3s;
+   }
+
+   .side-panel nav a:hover {
+    opacity: 0.45;
+   }
+
+   /* overlay */
+   .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+    z-index: 20;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.4s;
+   }
+
+   .overlay.show {
+    opacity: 1;
+    visibility: visible;
+   }
+
+   /* slideshow 4 homescreen*/
+   .slideshow {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f4f4f4;
+   }
+
+   /* slidez */
+   .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+   }
+
+   .slide.active {
+    opacity: 1;
+   }
+
+   .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+   }
+
+   /* text on top of photos */
+   .slide-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    text-align: center;
+    width: 90%;
+    color: white;
+   }
+
+   .slide-content h2 {
+    font-family: "Times New Roman", serif;
+    font-size: 60px;
+    font-weight: normal;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+   }
+
+   .slide-content p {
+    font-size: 15px;
+    letter-spacing: 2px;
+    margin-top: 15px;
+   }
+
+   /* shop button*/
+   .slide-content a {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 30px;
+    border: 1px solid white;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+   }
+
+   .slide-content a:hover {
+    background: white;
+    color: black;
+   }
+
+   /* products available */
+   .products-section {
+    padding: 90px 7%;
+    background: #fff;
+    color: #111;
+   }
+
+   .products-heading {
+    text-align: center;
+    margin-bottom: 50px;
+   }
+
+   .products-heading p {
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+    color: #777;
+   }
+
+   .products-heading h2 {
+    font-family: "Times New Roman", serif;
+    font-size: 42px;
+    font-weight: normal;
+    letter-spacing: 2px;
+   }
+
+   /* grid*/
+   .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+   }
+
+   /* product card */
+   .product-card {
+    position: relative;
+    text-align: left;
+   }
+
+   .product-image {
+    width: 100%;
+    height: 420px;
+    overflow: hidden;
+    background: #f3f3f3;
+    position: relative;
+   }
+
+   .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+   }
+
+   .product-card:hover .product-image img {
+    transform: scale(1.05);
+   }
+
+   /* product deets */
+   .product-info {
+    padding: 18px 0;
+   }
+
+   .product-info h3 {
+    font-family: "Times New Roman", serif;
+    font-size: 19px;
+    font-weight: normal;
+    margin-bottom: 8px;
+   }
+
+   .product-info p {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+   }
+
+   .product-price {
+    font-size: 14px;
+    color: #111;
+   }
+
+   /* product button */
+   .product-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 11px 20px;
+    border: 1px solid black;
+    background: transparent;
+    color: black;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+   }
+
+   .product-button:hover {
+    background: black;
+    color: white;
+   }
+
+   /* product label  */
+   .product-label {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: white;
+    padding: 8px 12px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    z-index: 2;
+   }
+
+   /* explore button */
+   .view-all {
+    text-align: center;
+    margin-top: 55px;
+   }
+
+   .view-all a {
+    display: inline-block;
+    padding: 14px 35px;
+    border: 1px solid black;
+    color: black;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+   }
+
+   .view-all a:hover {
+    background: black;
+    color: white;
+   }
+
+   /* FOOTER */
+   footer {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+   }
+
+   footer h2 {
+    font-family: "Times New Roman", serif;
+    font-size: 25px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+   }
+
+   footer p {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #aaa;
+   }
+
+   /* mobile format */
+   @media (max-width: 800px) {
+    header {
+     height: 75px;
+     padding: 0 15px;
+    }
+
+    .left-section {
+     gap: 12px;
+    }
+
+    .star-button {
+     width: 32px;
+     height: 32px;
+    }
+
+    .left-nav {
+     display: none;
+    }
+
+    .logo {
+     font-size: 21px;
+    }
+
+    .right-section {
+     gap: 10px;
+    }
+
+    .product-name {
+     display: none;
+    }
+
+    .right-icons {
+     gap: 12px;
+    }
+
+    .right-icons svg {
+     width: 20px;
+     height: 20px;
+    }
+
+    .slide-content h2 {
+     font-size: 38px;
+    }
+
+    .slide-content p {
+     font-size: 12px;
+    }
+
+    .products-section {
+     padding: 65px 5%;
+    }
+
+    .products-heading h2 {
+     font-size: 32px;
+    }
+
+    .product-grid {
+     grid-template-columns: repeat(2, 1fr);
+     gap: 18px;
+    }
+
+    .product-image {
+     height: 300px;
+    }
+   }
+
+   @media (max-width: 500px) {
+    .logo {
+     font-size: 17px;
+    }
+
+    header {
+     padding: 0 10px;
+    }
+
+    .product-grid {
+     grid-template-columns: 1fr;
+    }
+
+    .product-image {
+     height: 380px;
+    }
+
+    .slide-content h2 {
+     font-size: 30px;
+    }
+   }
+  </style>
+ </head>
+
+ <body>
+  <!-- header -->
+  <header>
+   <!-- left side -->
+   <div class="left-section">
+    <button class="star-button" id="starButton" aria-label="Open navigation menu">
+     <img src="assets/images/menustar.png" alt="Menu" />
+    </button>
+
+    <nav class="left-nav">
+     <a href="#shop">Shop</a>
+     <a href="#explore">Explore</a>
+    </nav>
+   </div>
+
+   <!-- center logo -->
+   <h1 class="logo">LUSTROUS</h1>
+
+   <!-- right side -->
+   <div class="right-section">
+    <div class="right-icons">
+     <!-- SEARCH -->
+     <form class="search-form" id="searchForm">
+      <input type="search" placeholder="Search..." />
+
+      <button type="submit" aria-label="Search">
+       <svg viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="7" />
+        <path d="m16 16 5 5" />
+       </svg>
+      </button>
+     </form>
+
+     <!-- profile -->
+     <button aria-label="Profile">
+      <svg viewBox="0 0 24 24">
+       <circle cx="12" cy="7" r="4" />
+       <path d="M4 21c0-5 3-8 8-8s8 3 8 8" />
+      </svg>
+     </button>
+
+     <!-- shopping bag -->
+     <button aria-label="Shopping bag">
+      <svg viewBox="0 0 24 24">
+       <path d="M5 8h14l-1 13H6L5 8Z" />
+       <path d="M9 8V5a3 3 0 0 1 6 0v3" />
+      </svg>
+
+      <span class="bag-count">0</span>
+     </button>
+    </div>
+   </div>
+  </header>
+
+  <!-- overlay 4 slide menui -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- slide out menu -->
+  <aside class="side-panel" id="sidePanel">
+   <button class="close-panel" id="closePanel" aria-label="Close menu">×</button>
+
+   <nav>
+    <a href="#eyewear">Eyewear</a>
+    <a href="#jewelry">Jewelry</a>
+    <a href="#headwear">Headwear</a>
+   </nav>
+  </aside>
+
+  <!-- slideshow for homepage -->
+  <main class="slideshow" id="explore">
+   <!-- pic1 w caption -->
+   <div class="slide active">
+    <img src="assets/images/ae1.jpg" alt="Fashion collection" />
+
+    <div class="slide-content">
+     <h2>BEYOND THE ORDINARY</h2>
+
+     <p>EXPLORE THE ART OF EXPRESSION</p>
+
+     <a href="#shop">SHOP NOW</a>
+    </div>
+   </div>
+
+   <!-- pic2 w caption-->
+   <div class="slide">
+    <img src="assets/images/ae2.jpg" alt="Fashion editorial" />
+
+    <div class="slide-content">
+     <h2>DEFINE YOUR VISION</h2>
+
+     <p>DISCOVER A NEW PERSPECTIVE</p>
+
+     <a href="#explore">EXPLORE MORE</a>
+    </div>
+   </div>
+
+   <!-- pic3 w caption -->
+   <div class="slide">
+    <img src="assets/images/ae3.jpg" alt="Fashion collection" />
+
+    <div class="slide-content">
+     <h2>ART IN EVERY DETAIL</h2>
+
+     <p>FASHION WITHOUT LIMITS</p>
+
+     <a href="#eyewear">DISCOVER NOW</a>
+    </div>
+   </div>
+  </main>
+
+  <!-- available products -->
+  <section class="products-section" id="shop">
+   <div class="products-heading">
+    <p>CURATED FOR YOUR EXPRESSION</p>
+
+    <h2>AVAILABLE PRODUCTS</h2>
+   </div>
+
+   <div class="product-grid">
+    <!-- PRODUCT 1 -->
+    <div class="product-card" id="eyewear">
+     <div class="product-image">
+      <span class="product-label">BEST SELLER</span>
+
+      <img src="assets/images/product1.jpg" alt="Black fashion sunglasses" />
+     </div>
+
+     <div class="product-info">
+      <h3>Signature Black Eyewear</h3>
+
+      <p>EYEWEAR COLLECTION</p>
+
+      <span class="product-price">₱2,500.00</span>
+
+      <br />
+
+      <a href="#" class="product-button">VIEW PRODUCT</a>
+     </div>
+    </div>
+
+    <!-- PRODUCT 2 -->
+    <div class="product-card" id="jewelry">
+     <div class="product-image">
+      <span class="product-label">NEW ARRIVAL</span>
+
+      <img src="assets/images/product2.jpg" alt="Silver fashion jewelry" />
+     </div>
+
+     <div class="product-info">
+      <h3>Silver Statement Necklace</h3>
+
+      <p>JEWELRY COLLECTION</p>
+
+      <span class="product-price">₱1,800.00</span>
+
+      <br />
+
+      <a href="#" class="product-button">VIEW PRODUCT</a>
+     </div>
+    </div>
+
+    <!-- PRODUCT 3 -->
+    <div class="product-card" id="headwear">
+     <div class="product-image">
+      <span class="product-label">FEATURED</span>
+
+      <img src="assets/images/product3.jpg" alt="Fashion black headwear" />
+     </div>
+
+     <div class="product-info">
+      <h3>Classic Black Headwear</h3>
+
+      <p>HEADWEAR COLLECTION</p>
+
+      <span class="product-price">₱1,200.00</span>
+
+      <br />
+
+      <a href="#" class="product-button">VIEW PRODUCT</a>
+     </div>
+    </div>
+   </div>
+
+   <div class="view-all">
+    <a href="#shop">EXPLORE COLLECTION</a>
+   </div>
+  </section>
+
+  <!-- footer -->
+  <footer>
+   <h2>LUSTROUS</h2>
+
+   <p>FASHION WITHOUT LIMITS. EXPRESSION WITHOUT BOUNDARIES.</p>
+
+   <p style="margin-top: 15px">© 2026 LUSTROUS. ALL RIGHTS RESERVED.</p>
+  </footer>
+
+  <script>
+   /* OPEN AND CLOSE SIDE PANEL */
+
+   const starButton = document.getElementById("starButton");
+   const sidePanel = document.getElementById("sidePanel");
+   const overlay = document.getElementById("overlay");
+   const closePanel = document.getElementById("closePanel");
+
+   function openMenu() {
+    sidePanel.classList.add("open");
+    overlay.classList.add("show");
+   }
+
+   function closeMenu() {
+    sidePanel.classList.remove("open");
+    overlay.classList.remove("show");
+   }
+
+   starButton.addEventListener("click", openMenu);
+   closePanel.addEventListener("click", closeMenu);
+   overlay.addEventListener("click", closeMenu);
+
+   /* sure sure i close my eyes */
+
+   document.querySelectorAll(".side-panel a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+   });
+
+   /* homepage auto slider */
+
+   const slides = document.querySelectorAll(".slide");
+
+   let currentSlide = 0;
+
+   function nextSlide() {
+    slides[currentSlide].classList.remove("active");
+
+    currentSlide = (currentSlide + 1) % slides.length;
+
+    slides[currentSlide].classList.add("active");
+   }
+
+   setInterval(nextSlide, 5000);
+
+   /* search */
+
+   document.getElementById("searchForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const value = this.querySelector("input").value.trim();
+
+    if (value) {
+     console.log("Searching:", value);
+    }
+   });
+  </script>
+ </body>
+</html>

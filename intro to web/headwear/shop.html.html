@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LUSTROUS | Shop</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: white;
+        color: black;
+      }
+
+      /* header */
+      header {
+        height: 90px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 55px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .logo {
+        font-family: "Times New Roman", serif;
+        font-size: 35px;
+        letter-spacing: 1px;
+        color: black;
+        text-decoration: none;
+      }
+
+      .back-link {
+        text-decoration: none;
+        color: black;
+        font-size: 13px;
+        letter-spacing: 1px;
+      }
+
+      /* cart */
+      .cart {
+        font-size: 13px;
+        letter-spacing: 1px;
+      }
+
+      /* shop section */
+      .products-section {
+        padding: 75px 7%;
+      }
+
+      .products-heading {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .products-heading p {
+        font-size: 11px;
+        letter-spacing: 4px;
+        color: #888;
+        margin-bottom: 15px;
+      }
+
+      .products-heading h1 {
+        font-family: "Times New Roman", serif;
+        font-size: 40px;
+        font-weight: normal;
+        letter-spacing: 2px;
+      }
+
+      /* grid */
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 35px 30px;
+      }
+
+      /* product card */
+      .product-card {
+        text-decoration: none;
+        color: black;
+        display: block;
+      }
+
+      /* product pics */
+      .product-image {
+        height: 330px;
+        background: #f0f0f0;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .product-image img {
+        width: 75%;
+        height: 85%;
+        object-fit: contain;
+        transition: transform 0.5s ease;
+      }
+
+      /* hover zoom/enlargement */
+      .product-card:hover .product-image img {
+        transform: scale(1.18);
+      }
+
+      /* preview hover */
+      .preview {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 15px;
+        text-align: center;
+        background: rgba(0, 0, 0, 0.75);
+        color: white;
+        font-size: 11px;
+        letter-spacing: 2px;
+        opacity: 0;
+        transform: translateY(100%);
+        transition: 0.4s;
+      }
+
+      .product-card:hover .preview {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* product details */
+      .product-info {
+        padding: 20px 5px;
+      }
+
+      .product-info h2 {
+        font-size: 15px;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+
+      .product-info p {
+        font-size: 11px;
+        color: #888;
+        letter-spacing: 1px;
+        margin-top: 8px;
+      }
+
+      .price {
+        font-size: 14px;
+        margin-top: 10px;
+      }
+
+      /* buttons */
+      .product-buttons {
+        display: flex;
+        gap: 8px;
+        margin-top: 15px;
+      }
+
+      .product-buttons button {
+        flex: 1;
+        padding: 12px 5px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 11px;
+        transition: 0.3s;
+      }
+
+      .add-cart {
+        background: white;
+        border: 1px solid #ccc;
+        color: black;
+      }
+
+      .add-cart:hover {
+        background: #eee;
+      }
+
+      .buy-now {
+        background: #111;
+        border: 1px solid #111;
+        color: white;
+      }
+
+      .buy-now:hover {
+        background: #444;
+      }
+
+      /* footer */
+      footer {
+        background: #111;
+        color: white;
+        text-align: center;
+        padding: 30px;
+      }
+
+      footer h2 {
+        font-family: "Times New Roman", serif;
+        letter-spacing: 3px;
+        margin-bottom: 10px;
+      }
+
+      footer p {
+        font-size: 10px;
+        color: #aaa;
+        letter-spacing: 1px;
+      }
+
+      /* responsive */
+      @media (max-width: 800px) {
+        .product-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        header {
+          padding: 0 25px;
+        }
+      }
+
+      @media (max-width: 550px) {
+        .product-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .products-heading h1 {
+          font-size: 30px;
+        }
+
+        .logo {
+          font-size: 25px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- header -->
+    <header>
+      <a href="index.html" class="back-link">← HOME</a>
+      <a href="index.html" class="logo">LUSTROUS</a>
+
+      <div class="cart">BAG: <span id="cart-count">0</span></div>
+    </header>
+
+    <!-- available products -->
+    <section class="products-section">
+      <div class="products-heading">
+        <p>CURATED FOR YOUR EXPRESSION</p>
+        <h1>AVAILABLE ITEMS</h1>
+      </div>
+
+      <div class="product-grid">
+        <!-- product 1 -->
+        <div class="product-card">
+          <a href="product1.html" style="text-decoration: none; color: black">
+            <div class="product-image">
+              <img src="assets/images/bonnet1.png" alt="Black Lolita Bonnet" />
+              <span class="preview">VIEW PRODUCT</span>
+            </div>
+
+            <div class="product-info">
+              <h2>BLACK LOLITA BONNET</h2>
+              <p>HEADDRESSES</p>
+              <div class="price">₱1,250.00</div>
+            </div>
+          </a>
+
+          <div class="product-buttons">
+            <button class="add-cart" onclick="addToCart('Black Lolita Bonnet')">
+              ADD TO CART
+            </button>
+
+            <button class="buy-now" onclick="buyNow('product1.html')">
+              BUY NOW
+            </button>
+          </div>
+        </div>
+
+        <!-- product 2 -->
+        <div class="product-card">
+          <a href="product2.html" style="text-decoration: none; color: black">
+            <div class="product-image">
+              <img src="assets/images/hp1.png" alt="Ribbon Lolita Bonnet" />
+              <span class="preview">VIEW PRODUCT</span>
+            </div>
+
+            <div class="product-info">
+              <h2>BOW LOLITA BONNET</h2>
+              <p>HEADDRESSES</p>
+              <div class="price">₱1,450.00</div>
+            </div>
+          </a>
+
+          <div class="product-buttons">
+            <button class="add-cart" onclick="addToCart('Bow Lolita Bonnet')">
+              ADD TO CART
+            </button>
+
+            <button class="buy-now" onclick="buyNow('product2.html')">
+              BUY NOW
+            </button>
+          </div>
+        </div>
+
+        <!-- product 3 -->
+        <div class="product-card">
+          <a href="product3.html" style="text-decoration: none; color: black">
+            <div class="product-image">
+              <img src="assets/images/hp2.png" alt="Bat Headdress" />
+              <span class="preview">VIEW PRODUCT</span>
+            </div>
+
+            <div class="product-info">
+              <h2>BAT HEADDRESS</h2>
+              <p>HEADDRESSES</p>
+              <div class="price">₱1000.00</div>
+            </div>
+          </a>
+
+          <div class="product-buttons">
+            <button class="add-cart" onclick="addToCart('Bat Headdress')">
+              ADD TO CART
+            </button>
+
+            <button class="buy-now" onclick="buyNow('product3.html')">
+              BUY NOW
+            </button>
+          </div>
+        </div>
+
+        <!-- product 4 -->
+        <div class="product-card">
+          <a href="product4.html" style="text-decoration: none; color: black">
+            <div class="product-image">
+              <img src="assets/images/hp3.png" alt="Black Lace Headband" />
+              <span class="preview">VIEW PRODUCT</span>
+            </div>
+
+            <div class="product-info">
+              <h2>Mini Top Hat</h2>
+              <p>HEADDRESSES</p>
+              <div class="price">₱650.00</div>
+            </div>
+          </a>
+
+          <div class="product-buttons">
+            <button class="add-cart" onclick="addToCart('Mini Top Hat')">
+              ADD TO CART
+            </button>
+
+            <button class="buy-now" onclick="buyNow('product4.html')">
+              BUY NOW
+            </button>
+          </div>
+        </div>
+
+        <!-- product 5 -->
+        <div class="product-card">
+          <a href="product5.html" style="text-decoration: none; color: black">
+            <div class="product-image">
+              <img src="assets/images/hp4.png" alt="Pink Ribbon Hair Clips" />
+              <span class="preview">VIEW PRODUCT</span>
+            </div>
+
+            <div class="product-info">
+              <h2>BLACK HEADDRESS W SILVER ACCENTS</h2>
+              <p>HEADDRESSES</p>
+              <div class="price">₱450.00</div>
+            </div>
+          </a>
+
+          <div class="product-buttons">
+            <button class="add-cart" onclick="addToCart('GINGHAM BONNET')">
+              ADD TO CART
+            </button>
+
+            <button class="buy-now" onclick="buyNow('product5.html')">
+              BUY NOW
+            </button>
+          </div>
+        </div>
+
+        <!-- product 6 -->
+        <div class="product-card">
+          <a href="product6.html" style="text-decoration: none; color: black">
+            <div class="product-image">
+              <img src="assets/images/hp5.png" alt="gingham bonnet" />
+              <span class="preview">VIEW PRODUCT</span>
+            </div>
+
+            <div class="product-info">
+              <h2>GINGHAM BONNET</h2>
+              <p>HEADDRESSES</p>
+              <div class="price">₱750.00</div>
+            </div>
+          </a>
+
+          <div class="product-buttons">
+            <button class="add-cart" onclick="addToCart('GINGHAM BONNET')">
+              ADD TO CART
+            </button>
+
+            <button class="buy-now" onclick="buyNow('product6.html')">
+              BUY NOW
+            </button>
+          </div>
+        </div>
+
+        <!-- product 7 -->
+        <div class="product-card">
+          <a href="product7.html" style="text-decoration: none; color: black">
+            <div class="product-image">
+              <img src="assets/images/hp6.png" alt="veil" />
+              <span class="preview">VIEW PRODUCT</span>
+            </div>
+
+            <div class="product-info">
+              <h2>BLACK BONNET WITH VEIL</h2>
+              <p>HEADDRESSES</p>
+              <div class="price">₱550.00</div>
+            </div>
+          </a>
+
+          <div class="product-buttons">
+            <button
+              class="add-cart"
+              onclick="addToCart('Black Bonnet with Veil')"
+            >
+              ADD TO CART
+            </button>
+
+            <button class="buy-now" onclick="buyNow('product7.html')">
+              BUY NOW
+            </button>
+          </div>
+        </div>
+
+        <!-- product 8 -->
+        <div class="product-card">
+          <a href="product8.html" style="text-decoration: none; color: black">
+            <div class="product-image">
+              <img src="assets/images/hp7.png" alt="White Lace Bonnet" />
+              <span class="preview">VIEW PRODUCT</span>
+            </div>
+
+            <div class="product-info">
+              <h2>WHITE & GOLD LACE BONNET</h2>
+              <p>HEADDRESSES</p>
+              <div class="price">₱1,350.00</div>
+            </div>
+          </a>
+
+          <div class="product-buttons">
+            <button class="add-cart" onclick="addToCart('White Lace Bonnet')">
+              ADD TO CART
+            </button>
+
+            <button class="buy-now" onclick="buyNow('product8.html')">
+              BUY NOW
+            </button>
+          </div>
+        </div>
+
+        <!-- product 9 -->
+        <div class="product-card">
+          <a href="product9.html" style="text-decoration: none; color: black">
+            <div class="product-image">
+              <img src="assets/images/hp8.png" alt="Pearl Hair Accessories" />
+              <span class="preview">VIEW PRODUCT</span>
+            </div>
+
+            <div class="product-info">
+              <h2>BLUE RIBBON HEADDRESS</h2>
+              <p>HEADDRESSES</p>
+              <div class="price">₱850.00</div>
+            </div>
+          </a>
+
+          <div class="product-buttons">
+            <button
+              class="add-cart"
+              onclick="addToCart('Blue Ribbon Headdress')"
+            >
+              ADD TO CART
+            </button>
+
+            <button class="buy-now" onclick="buyNow('product9.html')">
+              BUY NOW
+            </button>
+          </div>
+        </div>
+
+        <!-- product 10 -->
+        <div class="product-card">
+          <a href="product10.html" style="text-decoration: none; color: black">
+            <div class="product-image">
+              <img src="assets/images/hp9.png" alt="Blue headdress" />
+              <span class="preview">VIEW PRODUCT</span>
+            </div>
+
+            <div class="product-info">
+              <h2>WHITE & GOLD MINI TOPHAT</h2>
+              <p>HEADDRESSES</p>
+              <div class="price">₱1,100.00</div>
+            </div>
+          </a>
+
+          <div class="product-buttons">
+            <button
+              class="add-cart"
+              onclick="addToCart('White and Gold Mini Tophat')"
+            >
+              ADD TO CART
+            </button>
+
+            <button class="buy-now" onclick="buyNow('product10.html')">
+              BUY NOW
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- footer -->
+    <footer>
+      <h2>LUSTROUS</h2>
+
+      <p>FASHION WITHOUT LIMITS. EXPRESSION WITHOUT BOUNDARIES.</p>
+
+      <p style="margin-top: 15px">© 2026 LUSTROUS. ALL RIGHTS RESERVED.</p>
+    </footer>
+  </body>
+</html>
