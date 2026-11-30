@@ -353,7 +353,7 @@
    /* grid*/
    .product-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 25px;
    }
 
@@ -642,9 +642,10 @@
    <button class="close-panel" id="closePanel" aria-label="Close menu">×</button>
 
    <nav>
-    <a href="#eyewear">Eyewear</a>
-    <a href="#jewelry">Jewelry</a>
+    <a href="eyewear/shop.html">Eyewear</a>
+    <a href="jewelry/shop.html">Jewelry</a>
     <a href="headwear/shop.html.html">Headwear</a>
+    <a href="piercings/shop.html">Piercings</a>
    </nav>
   </aside>
 
@@ -703,7 +704,7 @@
      <div class="product-image collection-placeholder">Eyewear</div>
      <div class="product-info">
       <h3>Eyewear</h3>
-      <p>COMING SOON</p>
+      <a href="eyewear/shop.html" class="product-button">VIEW EYEWEAR</a>
      </div>
     </div>
 
@@ -711,7 +712,7 @@
      <div class="product-image collection-placeholder">Jewelry</div>
      <div class="product-info">
       <h3>Jewelry</h3>
-      <p>COMING SOON</p>
+      <a href="jewelry/shop.html" class="product-button">VIEW JEWELRY</a>
      </div>
     </div>
 
@@ -722,6 +723,13 @@
      <div class="product-info">
       <h3>Headwear</h3>
       <a href="headwear/shop.html.html" class="product-button">VIEW HEADWEAR</a>
+     </div>
+    </div>
+    <div class="product-card" id="piercings">
+     <div class="product-image collection-placeholder">Piercings</div>
+     <div class="product-info">
+      <h3>Piercings</h3>
+      <a href="piercings/shop.html" class="product-button">VIEW PIERCINGS</a>
      </div>
     </div>
    </div>
