@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>LUSTROUS | Contact</title>
+ <link rel="stylesheet" href="css/style.css">
+ <style>/* Internal CSS: page-specific accents. */
+  #contact-note { border-inline-start: 2px solid var(--ink); padding-inline-start: .7rem; }
+ </style>
+</head>
+<body>
+ <header class="support-header"><a href="index.html">LUSTROUS</a></header>
+ <nav class="site-nav" aria-label="Pages">
+   <a href="index.html">Home</a>
+   <a href="eyewear.html">Eyewear</a>
+   <a href="jewelry.html">Jewelry</a>
+   <a href="headwear.html">Headwear</a>
+   <a href="piercings.html">Piercings</a>
+   <a href="about.html">About</a>
+   <a href="contact.html" aria-current="page">Contact</a>
+  </nav>
+ <main class="support-content">
+  <p class="eyebrow">Contact / inquiry</p>
+  <h1>Contact Lustrous</h1>
+  <p>Questions about a collection or product?</p>
+  <!-- Inline CSS: a one-off emphasis for the static-form disclaimer. -->
+  <p id="contact-note" style="font-weight: 600;">This is a demonstration form. It does not send or store messages.</p>
+  <form class="support-form" action="contact.html#contact-note" method="get">
+   <label for="contact-name">Name</label>
+   <input id="contact-name" type="text" autocomplete="name" required>
+   <label for="contact-email">Email</label>
+   <input id="contact-email" type="email" autocomplete="email" required>
+   <label for="contact-message">Message</label>
+   <textarea id="contact-message" rows="5" required></textarea>
+   <button type="submit">Submit demo</button>
+  </form>
+ </main>
+ <footer class="site-footer"><p>© 2026 LUSTROUS. ALL RIGHTS RESERVED.</p></footer>
+</body>
+</html>

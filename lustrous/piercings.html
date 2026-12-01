@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LUSTROUS | Piercings</title>
+
+    <link rel="stylesheet" href="css/style.css">
+  <style>
+   /* Internal CSS: layout and effects unique to this page. */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: white;
+        color: black;
+      }
+
+      /* header */
+      header {
+        height: 90px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 55px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .logo {
+        font-family: "Times New Roman", serif;
+        font-size: 35px;
+        letter-spacing: 1px;
+        color: black;
+        text-decoration: none;
+      }
+
+      .back-link {
+        text-decoration: none;
+        color: black;
+        font-size: 13px;
+        letter-spacing: 1px;
+      }
+
+      /* cart */
+      .cart {
+        font-size: 13px;
+        letter-spacing: 1px;
+      }
+
+      /* shop section */
+      .products-section {
+        padding: 75px 7%;
+      }
+
+      .products-heading {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .products-heading p {
+        font-size: 11px;
+        letter-spacing: 4px;
+        color: #888;
+        margin-bottom: 15px;
+      }
+
+      .products-heading h1 {
+        font-family: "Times New Roman", serif;
+        font-size: 40px;
+        font-weight: normal;
+        letter-spacing: 2px;
+      }
+
+      /* grid */
+
+      /* product card */
+      .product-card {
+        text-decoration: none;
+        color: black;
+        display: block;
+      }
+
+      /* product pics */
+      .product-image {
+        height: 330px;
+        background: #f0f0f0;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .product-image img {
+        width: 75%;
+        height: 85%;
+        object-fit: contain;
+        transition: transform 0.5s ease;
+      }
+
+      /* hover zoom/enlargement */
+      .product-card:hover .product-image img {
+        transform: scale(1.18);
+      }
+
+      /* preview hover */
+      .preview {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 15px;
+        text-align: center;
+        background: rgba(0, 0, 0, 0.75);
+        color: white;
+        font-size: 11px;
+        letter-spacing: 2px;
+        opacity: 0;
+        transform: translateY(100%);
+        transition: 0.4s;
+      }
+
+      .product-card:hover .preview {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .quick-view {
+        width: 100%;
+        border: 0;
+        cursor: pointer;
+        font: inherit;
+      }
+
+      .quick-view:focus-visible {
+        outline: 2px solid #111;
+        outline-offset: 3px;
+      }
+
+      .quick-view:focus-visible .preview {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .placeholder-image {
+        width: 75%;
+        height: 85%;
+        border: 1px dashed #d2d2d2;
+        border-radius: 12px;
+        transition: transform 0.5s ease;
+      }
+
+      .product-card:hover .placeholder-image,
+      .quick-view:focus-visible .placeholder-image {
+        transform: scale(1.10);
+      }
+
+      dialog {
+        margin: auto;
+        width: min(90vw, 440px);
+        max-height: 90vh;
+        padding: 25px;
+        border: 1px solid #ddd;
+        border-radius: 15px;
+        text-align: center;
+        color: #111;
+      }
+
+      dialog::backdrop {
+        background: rgb(0 0 0 / 65%);
+      }
+
+      .preview-close {
+        display: block;
+        margin-left: auto;
+        width: 36px;
+        height: 36px;
+        border: 0;
+        border-radius: 50%;
+        background: #f0f0f0;
+        color: #111;
+        cursor: pointer;
+        font-size: 22px;
+      }
+
+      .dialog-image:not(:empty) {
+        display: grid;
+        place-items: center;
+        min-height: 120px;
+        margin: 12px 0;
+        border-radius: 12px;
+        background: #f0f0f0;
+      }
+
+      .dialog-image img {
+        display: block;
+        max-width: 100%;
+        max-height: 45vh;
+        object-fit: contain;
+      }
+
+      #preview-title {
+        margin: 10px 0;
+        font: normal 27px "Times New Roman", serif;
+      }
+
+      #preview-copy, #preview-price { margin: 8px 0; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .preview, .product-image img, .placeholder-image { transition: none; }
+      }
+
+      /* product details */
+      .product-info {
+        padding: 20px 5px;
+      }
+
+      .product-info h2 {
+        font-size: 15px;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+
+      .product-info p {
+        font-size: 11px;
+        color: #888;
+        letter-spacing: 1px;
+        margin-top: 8px;
+      }
+
+      .price {
+        font-size: 14px;
+        margin-top: 10px;
+      }
+
+      /* buttons */
+      .product-buttons {
+        display: flex;
+        gap: 8px;
+        margin-top: 15px;
+      }
+
+      .product-buttons button {
+        flex: 1;
+        padding: 12px 5px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 11px;
+        transition: 0.3s;
+      }
+
+      .add-cart {
+        background: white;
+        border: 1px solid #ccc;
+        color: black;
+      }
+
+      .add-cart:not(:disabled):hover {
+        background: #eee;
+      }
+
+      .buy-now {
+        background: #111;
+        border: 1px solid #111;
+        color: white;
+      }
+
+      .buy-now:not(:disabled):hover {
+        background: #444;
+      }
+
+      .product-buttons button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      /* footer */
+      footer {
+        background: #111;
+        color: white;
+        text-align: center;
+        padding: 30px;
+      }
+
+      footer h2 {
+        font-family: "Times New Roman", serif;
+        letter-spacing: 3px;
+        margin-bottom: 10px;
+      }
+
+      footer p {
+        font-size: 10px;
+        color: #aaa;
+        letter-spacing: 1px;
+      }
+
+      /* responsive */
+      @media (max-width: 800px) {
+
+        header {
+          padding: 0 25px;
+        }
+      }
+
+      @media (max-width: 550px) {
+
+        .products-heading h1 {
+          font-size: 30px;
+        }
+
+        .logo {
+          font-size: 25px;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="catalog-page">
+    <!-- header -->
+    <header>
+      <a href="index.html" class="back-link">← HOME</a>
+      <a href="index.html" class="logo">LUSTROUS</a>
+
+      <div class="cart">BAG: <span id="cart-count">0</span></div>
+    </header>
+  <nav class="site-nav" aria-label="Pages">
+   <a href="index.html">Home</a>
+   <a href="eyewear.html">Eyewear</a>
+   <a href="jewelry.html">Jewelry</a>
+   <a href="headwear.html">Headwear</a>
+   <a href="piercings.html" aria-current="page">Piercings</a>
+   <a href="about.html">About</a>
+   <a href="contact.html">Contact</a>
+  </nav>
+
+  <main>
+    <!-- available products -->
+    <section class="products-section">
+      <div class="products-heading">
+        <p>CURATED FOR YOUR EXPRESSION</p>
+        <h1>PIERCINGS</h1>
+        <p style="margin-top: 15px; letter-spacing: 1px; color: #555;">Browse the collection. Online ordering is not available yet.</p>
+      </div>
+
+      <div class="product-grid">
+        <!-- product 1 -->
+        <div class="product-card">
+          <div>
+            <button class="product-image quick-view" type="button" 
+              aria-label="Preview Pave Heart Loop Earrings" aria-haspopup="dialog">
+
+              <img src="images/piercings/p1.png" alt="Pave Heart Loop Earring" />
+              
+              <span class="preview" aria-hidden="true">QUICK VIEW</span>
+            </button>
+
+            <div class="product-info">
+              <h2>PAVE HEART LOOP EARRINGS</h2>
+              <p>EARRINGS</p>
+              <div class="price">₱4,500.00</div>
+            </div>
+          </div>
+
+          <div class="product-buttons">
+            <button class="add-cart" type="button" disabled>ADD TO CART</button>
+            <button class="buy-now" type="button" disabled>BUY NOW</button>
+          </div>
+        </div>
+
+        <!-- product 2 -->
+        <div class="product-card">
+          <div>
+            <button class="product-image quick-view" type="button" 
+              aria-label="Preview Triple Stone Heart Stud Earrings" aria-haspopup="dialog">
+
+              <img src="images/piercings/p2.png" alt="Triple Stone Heart Stud Earrings" />
+                
+              <span class="preview" aria-hidden="true">QUICK VIEW</span>
+            </button>
+
+            <div class="product-info">
+              <h2>TRIPLE STONE HEART STUD EARRINGS</h2>
+              <p>EARRINGS</p>
+              <div class="price">₱2,950.00</div>
+            </div>
+          </div>
+
+          <div class="product-buttons">
+            <button class="add-cart" type="button" disabled>ADD TO CART</button>
+            <button class="buy-now" type="button" disabled>BUY NOW</button>
+          </div>
+        </div>
+
+        <!-- product 3 -->
+        <div class="product-card">
+          <div>
+            <button class="product-image quick-view" type="button" 
+              aria-label="Preview Silver Sanctum Mini Earrings" aria-haspopup="dialog">
+
+              <img src="images/piercings/p3.png" alt="Silver Sanctum Mini Earrings" />
+              
+              <span class="preview" aria-hidden="true">QUICK VIEW</span>
+            </button>
+
+            <div class="product-info">
+              <h2>SILVER SANCTUM MINI EARRINGS</h2>
+              <p>EARRINGS</p>
+              <div class="price">₱9,300.00</div>
+            </div>
+          </div>
+
+          <div class="product-buttons">
+            <button class="add-cart" type="button" disabled>ADD TO CART</button>
+            <button class="buy-now" type="button" disabled>BUY NOW</button>
+          </div>
+        </div>
+
+        <!-- product 4 -->
+        <div class="product-card">
+          <div>
+            <button class="product-image quick-view" type="button" 
+              aria-label="Preview Saber Earrings" aria-haspopup="dialog">
+
+              <img src="images/piercings/p4.png" alt="Saber Earrings" />
+              
+              <span class="preview" aria-hidden="true">QUICK VIEW</span>
+            </button>
+
+            <div class="product-info">
+              <h2>SABER EARRINGS</h2>
+              <p>EARRINGS</p>
+              <div class="price">₱4,400.00</div>
+            </div>
+          </div>
+
+          <div class="product-buttons">
+            <button class="add-cart" type="button" disabled>ADD TO CART</button>
+            <button class="buy-now" type="button" disabled>BUY NOW</button>
+          </div>
+        </div>
+
+        <!-- product 5 -->
+        <div class="product-card">
+          <div>
+            <button class="product-image quick-view" type="button" 
+              aria-label="Preview Gold Sanctum Mini Earrings" aria-haspopup="dialog">
+
+              <img src="images/piercings/p5.png" alt="Gold Sanctum Mini Earrings" />
+              
+              <span class="preview" aria-hidden="true">QUICK VIEW</span>
+            </button>
+
+            <div class="product-info">
+              <h2>GOLD SANCTUM MINI EARRINGS</h2>
+              <p>EARRINGS</p>
+              <div class="price">₱9,300.00</div>
+            </div>
+          </div>
+
+          <div class="product-buttons">
+            <button class="add-cart" type="button" disabled>ADD TO CART</button>
+            <button class="buy-now" type="button" disabled>BUY NOW</button>
+          </div>
+        </div>
+
+        <!-- product 6 -->
+        <div class="product-card">
+          <div>
+            <button class="product-image quick-view" type="button" 
+              aria-label="Preview Bejewelled Sacred Heart Earrings" aria-haspopup="dialog">
+
+              <img src="images/piercings/p6.png" alt="Bejewelled Sacred Heart Earrings" />
+              
+              <span class="preview" aria-hidden="true">QUICK VIEW</span>
+            </button>
+
+            <div class="product-info">
+              <h2>BEJEWELLED SACRED HEART EARRINGS</h2>
+              <p>EARRINGS</p>
+              <div class="price">₱11,700.00</div>
+            </div>
+          </div>
+
+          <div class="product-buttons">
+            <button class="add-cart" type="button" disabled>ADD TO CART</button>
+            <button class="buy-now" type="button" disabled>BUY NOW</button>
+          </div>
+        </div>
+
+        <!-- product 7 -->
+        <div class="product-card">
+          <div>
+            <button class="product-image quick-view" type="button" 
+              aria-label="Preview Syzgy Earrings" aria-haspopup="dialog">
+
+              <img src="images/piercings/p7.png" alt="Syzgy Earrings" />
+              
+              <span class="preview" aria-hidden="true">QUICK VIEW</span>
+            </button>
+
+            <div class="product-info">
+              <h2>SYZGY EARRINGS</h2>
+              <p>EARRINGS</p>
+              <div class="price">₱4,700.00</div>
+            </div>
+          </div>
+
+          <div class="product-buttons">
+            <button class="add-cart" type="button" disabled>ADD TO CART</button>
+            <button class="buy-now" type="button" disabled>BUY NOW</button>
+          </div>
+        </div>
+
+        <!-- product 8 -->
+        <div class="product-card">
+          <div>
+            <button class="product-image quick-view" type="button" 
+              aria-label="Preview Sacred Heart Earrings" aria-haspopup="dialog">
+
+              <img src="images/piercings/p8.png" alt="Sacred Heart Earrings" />
+              
+              <span class="preview" aria-hidden="true">QUICK VIEW</span>
+            </button>
+
+            <div class="product-info">
+              <h2>SACRED HEART EARRINGS</h2>
+              <p>EARRINGS</p>
+              <div class="price">₱4,400.00</div>
+            </div>
+          </div>
+
+          <div class="product-buttons">
+            <button class="add-cart" type="button" disabled>ADD TO CART</button>
+            <button class="buy-now" type="button" disabled>BUY NOW</button>
+          </div>
+        </div>
+
+        <!-- product 9 -->
+        <div class="product-card">
+          <div>
+            <button class="product-image quick-view" type="button" 
+              aria-label="Preview Unholy Grail Earrings" aria-haspopup="dialog">
+
+              <img src="images/piercings/p9.png" alt="Unholy Grail Earrings" />
+              
+              <span class="preview" aria-hidden="true">QUICK VIEW</span>
+            </button>
+
+            <div class="product-info">
+              <h2>UNHOLY GRAIL EARRINGS</h2>
+              <p>EARRINGS</p>
+              <div class="price">₱7,000.00</div>
+            </div>
+          </div>
+
+          <div class="product-buttons">
+            <button class="add-cart" type="button" disabled>ADD TO CART</button>
+            <button class="buy-now" type="button" disabled>BUY NOW</button>
+          </div>
+        </div>
+
+        <!-- product 10 -->
+        <div class="product-card">
+          <div>
+            <button class="product-image quick-view" type="button" 
+              aria-label="Preview Unholy Grail Hoops Earrings" aria-haspopup="dialog">
+
+              <img src="images/piercings/p10.png" alt="Unholy Grail Hoops Earrings" />
+            
+              <span class="preview" aria-hidden="true">QUICK VIEW</span>
+            </button>
+
+            <div class="product-info">
+              <h2>UNHOLY GRAIL HOOPS EARRINGS</h2>
+              <p>EARRINGS</p>
+              <div class="price">₱3,800.00</div>
+            </div>
+          </div>
+
+          <div class="product-buttons">
+            <button class="add-cart" type="button" disabled>ADD TO CART</button>
+            <button class="buy-now" type="button" disabled>BUY NOW</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+    <!-- footer -->
+    <footer>
+      <h2>LUSTROUS</h2>
+
+      <p>FASHION WITHOUT LIMITS. EXPRESSION WITHOUT BOUNDARIES.</p>
+
+      <p style="margin-top: 15px">© 2026 LUSTROUS. ALL RIGHTS RESERVED.</p>
+    </footer>
+    <dialog id="product-preview" aria-labelledby="preview-title">
+      <form method="dialog">
+        <button class="preview-close" aria-label="Close preview" autofocus>×</button>
+      </form>
+      <div class="dialog-image"></div>
+      <h2 id="preview-title"></h2>
+      <p id="preview-copy"></p>
+      <p id="preview-price"></p>
+    </dialog>
+
+    <script>
+      const previewDialog = document.querySelector("#product-preview");
+      const previewImage = previewDialog.querySelector(".dialog-image");
+      const previewTitle = previewDialog.querySelector("#preview-title");
+      const previewCopy = previewDialog.querySelector("#preview-copy");
+      const previewPrice = previewDialog.querySelector("#preview-price");
+
+      document.querySelectorAll(".quick-view").forEach((trigger, index) => {
+        trigger.addEventListener("click", () => {
+          const card = trigger.closest(".product-card");
+          const name = card.querySelector(".product-info h2").textContent.trim();
+          const description = (card.querySelector(".description") || card.querySelector(".product-info p"))?.textContent.trim() || "";
+          const price = card.querySelector(".price").textContent.trim();
+          const image = trigger.querySelector("img");
+          previewImage.replaceChildren();
+          if (image) previewImage.append(image.cloneNode());
+          previewTitle.textContent = name || `Pic ${index + 1}`;
+          previewCopy.textContent = description;
+          previewPrice.textContent = price;
+          previewDialog.showModal();
+        });
+      });
+
+      previewDialog.addEventListener("click", (event) => {
+        if (event.target !== previewDialog) return;
+        const bounds = previewDialog.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom) {
+          previewDialog.close();
+        }
+      });
+    </script>
+  </body>
+</html>
