@@ -3,7 +3,7 @@
 Student static storefront for eyewear, jewelry, headwear, and piercings.
 
 - GitHub: https://github.com/relle9158/Lustrous-
-- Vercel project URL: https://lustrous-henna.vercel.app
+- Vercel project URL: https://lustrous-lustrous.vercel.app
 
 
 
