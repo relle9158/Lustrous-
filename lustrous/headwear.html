@@ -1,8 +1,8 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LUSTROUS | Headwear</title>
 
     <link rel="stylesheet" href="css/style.css">
@@ -160,7 +160,7 @@
         transform: scale(1.10);
       }
 
-      dialog {
+      .product-preview {
         margin: auto;
         width: min(90vw, 440px);
         max-height: 90vh;
@@ -171,7 +171,7 @@
         color: #111;
       }
 
-      dialog::backdrop {
+      .product-preview::backdrop {
         background: rgb(0 0 0 / 65%);
       }
 
@@ -204,12 +204,12 @@
         object-fit: contain;
       }
 
-      #preview-title {
+      .preview-title {
         margin: 10px 0;
         font: normal 27px "Times New Roman", serif;
       }
 
-      #preview-copy, #preview-price { margin: 8px 0; }
+      .preview-copy, .preview-price { margin: 8px 0; }
 
       @media (prefers-reduced-motion: reduce) {
         .preview, .product-image img, .placeholder-image { transition: none; }
@@ -352,8 +352,8 @@
         <!-- product 1 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview BLACK LOLITA BONNET" aria-haspopup="dialog">
-              <img src="images/headwear/bonnet1.png" alt="Black Lolita Bonnet" />
+            <button class="product-image quick-view" type="button" aria-label="Preview BLACK LOLITA BONNET" aria-haspopup="dialog" popovertarget="product-1">
+              <img src="images/headwear/bonnet1.png" alt="Black Lolita Bonnet">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
 
@@ -378,8 +378,8 @@
         <!-- product 2 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview BOW LOLITA BONNET" aria-haspopup="dialog">
-              <img src="images/headwear/hp1.png" alt="Ribbon Lolita Bonnet" />
+            <button class="product-image quick-view" type="button" aria-label="Preview BOW LOLITA BONNET" aria-haspopup="dialog" popovertarget="product-2">
+              <img src="images/headwear/hp1.png" alt="Ribbon Lolita Bonnet">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
 
@@ -404,8 +404,8 @@
         <!-- product 3 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview BAT HEADDRESS" aria-haspopup="dialog">
-              <img src="images/headwear/hp2.png" alt="Bat Headdress" />
+            <button class="product-image quick-view" type="button" aria-label="Preview BAT HEADDRESS" aria-haspopup="dialog" popovertarget="product-3">
+              <img src="images/headwear/hp2.png" alt="Bat Headdress">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
 
@@ -430,8 +430,8 @@
         <!-- product 4 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview Mini Top Hat" aria-haspopup="dialog">
-              <img src="images/headwear/hp3.png" alt="Black Lace Headband" />
+            <button class="product-image quick-view" type="button" aria-label="Preview Mini Top Hat" aria-haspopup="dialog" popovertarget="product-4">
+              <img src="images/headwear/hp3.png" alt="Black Lace Headband">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
 
@@ -456,8 +456,8 @@
         <!-- product 5 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview BLACK HEADDRESS W SILVER ACCENTS" aria-haspopup="dialog">
-              <img src="images/headwear/hp4.png" alt="Pink Ribbon Hair Clips" />
+            <button class="product-image quick-view" type="button" aria-label="Preview BLACK HEADDRESS W SILVER ACCENTS" aria-haspopup="dialog" popovertarget="product-5">
+              <img src="images/headwear/hp4.png" alt="Pink Ribbon Hair Clips">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
 
@@ -482,8 +482,8 @@
         <!-- product 6 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview GINGHAM BONNET" aria-haspopup="dialog">
-              <img src="images/headwear/hp5.png" alt="gingham bonnet" />
+            <button class="product-image quick-view" type="button" aria-label="Preview GINGHAM BONNET" aria-haspopup="dialog" popovertarget="product-6">
+              <img src="images/headwear/hp5.png" alt="gingham bonnet">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
 
@@ -508,8 +508,8 @@
         <!-- product 7 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview BLACK BONNET WITH VEIL" aria-haspopup="dialog">
-              <img src="images/headwear/hp6.png" alt="veil" />
+            <button class="product-image quick-view" type="button" aria-label="Preview BLACK BONNET WITH VEIL" aria-haspopup="dialog" popovertarget="product-7">
+              <img src="images/headwear/hp6.png" alt="veil">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
 
@@ -534,13 +534,13 @@
         <!-- product 8 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview WHITE &amp; GOLD LACE BONNET" aria-haspopup="dialog">
-              <img src="images/headwear/hp7.png" alt="White Lace Bonnet" />
+            <button class="product-image quick-view" type="button" aria-label="Preview WHITE &amp; GOLD LACE BONNET" aria-haspopup="dialog" popovertarget="product-8">
+              <img src="images/headwear/hp7.png" alt="White Lace Bonnet">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
 
             <div class="product-info">
-              <h2>WHITE & GOLD LACE BONNET</h2>
+              <h2>WHITE &amp; GOLD LACE BONNET</h2>
               <p>HEADDRESSES</p>
               <div class="price">₱1,350.00</div>
             </div>
@@ -560,8 +560,8 @@
         <!-- product 9 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview BLUE RIBBON HEADDRESS" aria-haspopup="dialog">
-              <img src="images/headwear/hp8.png" alt="Pearl Hair Accessories" />
+            <button class="product-image quick-view" type="button" aria-label="Preview BLUE RIBBON HEADDRESS" aria-haspopup="dialog" popovertarget="product-9">
+              <img src="images/headwear/hp8.png" alt="Pearl Hair Accessories">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
 
@@ -586,13 +586,13 @@
         <!-- product 10 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview WHITE &amp; GOLD MINI TOPHAT" aria-haspopup="dialog">
-              <img src="images/headwear/hp9.png" alt="Blue headdress" />
+            <button class="product-image quick-view" type="button" aria-label="Preview WHITE &amp; GOLD MINI TOPHAT" aria-haspopup="dialog" popovertarget="product-10">
+              <img src="images/headwear/hp9.png" alt="Blue headdress">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
 
             <div class="product-info">
-              <h2>WHITE & GOLD MINI TOPHAT</h2>
+              <h2>WHITE &amp; GOLD MINI TOPHAT</h2>
               <p>HEADDRESSES</p>
               <div class="price">₱1,100.00</div>
             </div>
@@ -621,47 +621,48 @@
 
       <p style="margin-top: 15px">© 2026 LUSTROUS. ALL RIGHTS RESERVED.</p>
     </footer>
-    <dialog id="product-preview" aria-labelledby="preview-title">
-      <form method="dialog">
-        <button class="preview-close" aria-label="Close preview" autofocus>×</button>
-      </form>
-      <div class="dialog-image"></div>
-      <h2 id="preview-title"></h2>
-      <p id="preview-copy"></p>
-      <p id="preview-price"></p>
-    </dialog>
+    
 
-    <script>
-      const previewDialog = document.querySelector("#product-preview");
-      const previewImage = previewDialog.querySelector(".dialog-image");
-      const previewTitle = previewDialog.querySelector("#preview-title");
-      const previewCopy = previewDialog.querySelector("#preview-copy");
-      const previewPrice = previewDialog.querySelector("#preview-price");
-
-      document.querySelectorAll(".quick-view").forEach((trigger, index) => {
-        trigger.addEventListener("click", () => {
-          const card = trigger.closest(".product-card");
-          const name = card.querySelector(".product-info h2").textContent.trim();
-          const description = (card.querySelector(".description") || card.querySelector(".product-info p"))?.textContent.trim() || "";
-          const price = card.querySelector(".price").textContent.trim();
-          const image = trigger.querySelector("img");
-          previewImage.replaceChildren();
-          if (image) previewImage.append(image.cloneNode());
-          previewTitle.textContent = name || `Pic ${index + 1}`;
-          previewCopy.textContent = description;
-          previewPrice.textContent = price;
-          previewDialog.showModal();
-        });
-      });
-
-      previewDialog.addEventListener("click", (event) => {
-        if (event.target !== previewDialog) return;
-        const bounds = previewDialog.getBoundingClientRect();
-        if (event.clientX < bounds.left || event.clientX > bounds.right ||
-            event.clientY < bounds.top || event.clientY > bounds.bottom) {
-          previewDialog.close();
-        }
-      });
-    </script>
-  </body>
+    
+  <section class="product-preview" popover="auto" id="product-1" role="dialog" aria-labelledby="product-1-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-1" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/headwear/bonnet1.png" alt="Black Lolita Bonnet">
+              </div><h2 class="preview-title" id="product-1-title">BLACK LOLITA BONNET</h2>
+              <p class="preview-copy">HEADDRESSES</p>
+              <div class="preview-price">₱1,250.00</div>
+            </section><section class="product-preview" popover="auto" id="product-2" role="dialog" aria-labelledby="product-2-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-2" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/headwear/hp1.png" alt="Ribbon Lolita Bonnet">
+              </div><h2 class="preview-title" id="product-2-title">BOW LOLITA BONNET</h2>
+              <p class="preview-copy">HEADDRESSES</p>
+              <div class="preview-price">₱1,450.00</div>
+            </section><section class="product-preview" popover="auto" id="product-3" role="dialog" aria-labelledby="product-3-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-3" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/headwear/hp2.png" alt="Bat Headdress">
+              </div><h2 class="preview-title" id="product-3-title">BAT HEADDRESS</h2>
+              <p class="preview-copy">HEADDRESSES</p>
+              <div class="preview-price">₱1000.00</div>
+            </section><section class="product-preview" popover="auto" id="product-4" role="dialog" aria-labelledby="product-4-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-4" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/headwear/hp3.png" alt="Black Lace Headband">
+              </div><h2 class="preview-title" id="product-4-title">Mini Top Hat</h2>
+              <p class="preview-copy">HEADDRESSES</p>
+              <div class="preview-price">₱650.00</div>
+            </section><section class="product-preview" popover="auto" id="product-5" role="dialog" aria-labelledby="product-5-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-5" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/headwear/hp4.png" alt="Pink Ribbon Hair Clips">
+              </div><h2 class="preview-title" id="product-5-title">BLACK HEADDRESS W SILVER ACCENTS</h2>
+              <p class="preview-copy">HEADDRESSES</p>
+              <div class="preview-price">₱450.00</div>
+            </section><section class="product-preview" popover="auto" id="product-6" role="dialog" aria-labelledby="product-6-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-6" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/headwear/hp5.png" alt="gingham bonnet">
+              </div><h2 class="preview-title" id="product-6-title">GINGHAM BONNET</h2>
+              <p class="preview-copy">HEADDRESSES</p>
+              <div class="preview-price">₱750.00</div>
+            </section><section class="product-preview" popover="auto" id="product-7" role="dialog" aria-labelledby="product-7-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-7" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/headwear/hp6.png" alt="veil">
+              </div><h2 class="preview-title" id="product-7-title">BLACK BONNET WITH VEIL</h2>
+              <p class="preview-copy">HEADDRESSES</p>
+              <div class="preview-price">₱550.00</div>
+            </section><section class="product-preview" popover="auto" id="product-8" role="dialog" aria-labelledby="product-8-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-8" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/headwear/hp7.png" alt="White Lace Bonnet">
+              </div><h2 class="preview-title" id="product-8-title">WHITE &amp; GOLD LACE BONNET</h2>
+              <p class="preview-copy">HEADDRESSES</p>
+              <div class="preview-price">₱1,350.00</div>
+            </section><section class="product-preview" popover="auto" id="product-9" role="dialog" aria-labelledby="product-9-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-9" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/headwear/hp8.png" alt="Pearl Hair Accessories">
+              </div><h2 class="preview-title" id="product-9-title">BLUE RIBBON HEADDRESS</h2>
+              <p class="preview-copy">HEADDRESSES</p>
+              <div class="preview-price">₱850.00</div>
+            </section><section class="product-preview" popover="auto" id="product-10" role="dialog" aria-labelledby="product-10-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-10" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/headwear/hp9.png" alt="Blue headdress">
+              </div><h2 class="preview-title" id="product-10-title">WHITE &amp; GOLD MINI TOPHAT</h2>
+              <p class="preview-copy">HEADDRESSES</p>
+              <div class="preview-price">₱1,100.00</div>
+            </section></body>
 </html>

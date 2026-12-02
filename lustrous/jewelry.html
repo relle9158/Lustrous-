@@ -1,8 +1,8 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LUSTROUS | Jewelry</title>
 
     <link rel="stylesheet" href="css/style.css">
@@ -160,7 +160,7 @@
         transform: scale(1.10);
       }
 
-      dialog {
+      .product-preview {
         margin: auto;
         width: min(90vw, 440px);
         max-height: 90vh;
@@ -171,7 +171,7 @@
         color: #111;
       }
 
-      dialog::backdrop {
+      .product-preview::backdrop {
         background: rgb(0 0 0 / 65%);
       }
 
@@ -204,12 +204,12 @@
         object-fit: contain;
       }
 
-      #preview-title {
+      .preview-title {
         margin: 10px 0;
         font: normal 27px "Times New Roman", serif;
       }
 
-      #preview-copy, #preview-price { margin: 8px 0; }
+      .preview-copy, .preview-price { margin: 8px 0; }
 
       @media (prefers-reduced-motion: reduce) {
         .preview, .product-image img, .placeholder-image { transition: none; }
@@ -361,8 +361,8 @@
         <!-- product 1 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview MORAX PENDANT" aria-haspopup="dialog">
-              <img src="images/jewelry/j1.png" alt="Morax Pendant" />
+            <button class="product-image quick-view" type="button" aria-label="Preview MORAX PENDANT" aria-haspopup="dialog" popovertarget="product-1">
+              <img src="images/jewelry/j1.png" alt="Morax Pendant">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
 
@@ -390,8 +390,8 @@
         <!-- product 2 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview SKY ANNA RING" aria-haspopup="dialog">
-              <img src="images/jewelry/j2.png" alt="Sky Anna Ring" />
+            <button class="product-image quick-view" type="button" aria-label="Preview SKY ANNA RING" aria-haspopup="dialog" popovertarget="product-2">
+              <img src="images/jewelry/j2.png" alt="Sky Anna Ring">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
 
@@ -419,8 +419,8 @@
         <!-- product 3 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview BLUE ELF RING" aria-haspopup="dialog">
-              <img src="images/jewelry/j3.png" alt="Blue Elf Ring" />
+            <button class="product-image quick-view" type="button" aria-label="Preview BLUE ELF RING" aria-haspopup="dialog" popovertarget="product-3">
+              <img src="images/jewelry/j3.png" alt="Blue Elf Ring">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
 
@@ -448,8 +448,8 @@
         <!-- product 4 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview PINK ELF RING" aria-haspopup="dialog">
-              <img src="images/jewelry/j4.png" alt="Pink Elf Ring" />
+            <button class="product-image quick-view" type="button" aria-label="Preview PINK ELF RING" aria-haspopup="dialog" popovertarget="product-4">
+              <img src="images/jewelry/j4.png" alt="Pink Elf Ring">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
 
@@ -478,8 +478,8 @@
         <!-- product 5 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview LUELL RING" aria-haspopup="dialog">
-              <img src="images/jewelry/j5.png" alt="Luell Ring" />
+            <button class="product-image quick-view" type="button" aria-label="Preview LUELL RING" aria-haspopup="dialog" popovertarget="product-5">
+              <img src="images/jewelry/j5.png" alt="Luell Ring">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
 
@@ -507,8 +507,8 @@
         <!-- product 6 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview STAR RING" aria-haspopup="dialog">
-              <img src="images/jewelry/j6.png" alt="Star Ring" />
+            <button class="product-image quick-view" type="button" aria-label="Preview STAR RING" aria-haspopup="dialog" popovertarget="product-6">
+              <img src="images/jewelry/j6.png" alt="Star Ring">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
 
@@ -536,8 +536,8 @@
         <!-- product 7 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview HUNTER NECKLACE" aria-haspopup="dialog">
-              <img src="images/jewelry/j7.png" alt="Hunter Necklace" />
+            <button class="product-image quick-view" type="button" aria-label="Preview HUNTER NECKLACE" aria-haspopup="dialog" popovertarget="product-7">
+              <img src="images/jewelry/j7.png" alt="Hunter Necklace">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
 
@@ -565,8 +565,8 @@
         <!-- product 8 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview BLOSSOM BRACELET" aria-haspopup="dialog">
-              <img src="images/jewelry/j8.png" alt="Blossom Bracelet" />
+            <button class="product-image quick-view" type="button" aria-label="Preview BLOSSOM BRACELET" aria-haspopup="dialog" popovertarget="product-8">
+              <img src="images/jewelry/j8.png" alt="Blossom Bracelet">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
 
@@ -594,8 +594,8 @@
         <!-- product 9 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview BREAD NECKLACE" aria-haspopup="dialog">
-              <img src="images/jewelry/j9.png" alt="Bread Necklace" />
+            <button class="product-image quick-view" type="button" aria-label="Preview BREAD NECKLACE" aria-haspopup="dialog" popovertarget="product-9">
+              <img src="images/jewelry/j9.png" alt="Bread Necklace">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
 
@@ -623,8 +623,8 @@
         <!-- product 10 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview FLUTTER CHOKER" aria-haspopup="dialog">
-              <img src="images/jewelry/j10.png" alt="Flutter Choker" />
+            <button class="product-image quick-view" type="button" aria-label="Preview FLUTTER CHOKER" aria-haspopup="dialog" popovertarget="product-10">
+              <img src="images/jewelry/j10.png" alt="Flutter Choker">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
 
@@ -661,47 +661,48 @@
 
       <p style="margin-top: 15px">© 2026 LUSTROUS. ALL RIGHTS RESERVED.</p>
     </footer>
-    <dialog id="product-preview" aria-labelledby="preview-title">
-      <form method="dialog">
-        <button class="preview-close" aria-label="Close preview" autofocus>×</button>
-      </form>
-      <div class="dialog-image"></div>
-      <h2 id="preview-title"></h2>
-      <p id="preview-copy"></p>
-      <p id="preview-price"></p>
-    </dialog>
+    
 
-    <script>
-      const previewDialog = document.querySelector("#product-preview");
-      const previewImage = previewDialog.querySelector(".dialog-image");
-      const previewTitle = previewDialog.querySelector("#preview-title");
-      const previewCopy = previewDialog.querySelector("#preview-copy");
-      const previewPrice = previewDialog.querySelector("#preview-price");
-
-      document.querySelectorAll(".quick-view").forEach((trigger, index) => {
-        trigger.addEventListener("click", () => {
-          const card = trigger.closest(".product-card");
-          const name = card.querySelector(".product-info h2").textContent.trim();
-          const description = (card.querySelector(".description") || card.querySelector(".product-info p"))?.textContent.trim() || "";
-          const price = card.querySelector(".price").textContent.trim();
-          const image = trigger.querySelector("img");
-          previewImage.replaceChildren();
-          if (image) previewImage.append(image.cloneNode());
-          previewTitle.textContent = name || `Pic ${index + 1}`;
-          previewCopy.textContent = description;
-          previewPrice.textContent = price;
-          previewDialog.showModal();
-        });
-      });
-
-      previewDialog.addEventListener("click", (event) => {
-        if (event.target !== previewDialog) return;
-        const bounds = previewDialog.getBoundingClientRect();
-        if (event.clientX < bounds.left || event.clientX > bounds.right ||
-            event.clientY < bounds.top || event.clientY > bounds.bottom) {
-          previewDialog.close();
-        }
-      });
-    </script>
-  </body>
+    
+  <section class="product-preview" popover="auto" id="product-1" role="dialog" aria-labelledby="product-1-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-1" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/jewelry/j1.png" alt="Morax Pendant">
+              </div><h2 class="preview-title" id="product-1-title">MORAX PENDANT</h2>
+              <p class="preview-copy">JEWELRY</p>
+                <div class="preview-price">₱2,250.00</div>
+            </section><section class="product-preview" popover="auto" id="product-2" role="dialog" aria-labelledby="product-2-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-2" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/jewelry/j2.png" alt="Sky Anna Ring">
+              </div><h2 class="preview-title" id="product-2-title">SKY ANNA RING</h2>
+              <p class="preview-copy">JEWELRY</p>
+                <div class="preview-price">₱3,450.00</div>
+            </section><section class="product-preview" popover="auto" id="product-3" role="dialog" aria-labelledby="product-3-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-3" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/jewelry/j3.png" alt="Blue Elf Ring">
+              </div><h2 class="preview-title" id="product-3-title">BLUE ELF RING</h2>
+              <p class="preview-copy">JEWELRY</p>
+                <div class="preview-price">₱3,650.00</div>
+            </section><section class="product-preview" popover="auto" id="product-4" role="dialog" aria-labelledby="product-4-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-4" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/jewelry/j4.png" alt="Pink Elf Ring">
+              </div><h2 class="preview-title" id="product-4-title">PINK ELF RING</h2>
+              <p class="preview-copy">JEWELRY</p>
+                <div class="preview-price">₱2,920.00</div>
+              </section><section class="product-preview" popover="auto" id="product-5" role="dialog" aria-labelledby="product-5-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-5" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/jewelry/j5.png" alt="Luell Ring">
+              </div><h2 class="preview-title" id="product-5-title">LUELL RING</h2>
+              <p class="preview-copy">JEWELRY</p>
+                <div class="preview-price">₱1,950.00</div>
+            </section><section class="product-preview" popover="auto" id="product-6" role="dialog" aria-labelledby="product-6-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-6" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/jewelry/j6.png" alt="Star Ring">
+              </div><h2 class="preview-title" id="product-6-title">STAR RING</h2>
+              <p class="preview-copy">JEWELRY</p>
+                <div class="preview-price">₱2,450.00</div>
+            </section><section class="product-preview" popover="auto" id="product-7" role="dialog" aria-labelledby="product-7-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-7" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/jewelry/j7.png" alt="Hunter Necklace">
+              </div><h2 class="preview-title" id="product-7-title">HUNTER NECKLACE</h2>
+              <p class="preview-copy">JEWELRY</p>
+                <div class="preview-price">₱1,550.00</div>
+            </section><section class="product-preview" popover="auto" id="product-8" role="dialog" aria-labelledby="product-8-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-8" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/jewelry/j8.png" alt="Blossom Bracelet">
+              </div><h2 class="preview-title" id="product-8-title">BLOSSOM BRACELET</h2>
+              <p class="preview-copy">JEWELRY</p>
+                <div class="preview-price">₱2,150.00</div>
+            </section><section class="product-preview" popover="auto" id="product-9" role="dialog" aria-labelledby="product-9-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-9" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/jewelry/j9.png" alt="Bread Necklace">
+              </div><h2 class="preview-title" id="product-9-title">BREAD NECKLACE</h2>
+              <p class="preview-copy">JEWELRY</p>
+                <div class="preview-price">₱1,750.00</div>
+            </section><section class="product-preview" popover="auto" id="product-10" role="dialog" aria-labelledby="product-10-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-10" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/jewelry/j10.png" alt="Flutter Choker">
+              </div><h2 class="preview-title" id="product-10-title">FLUTTER CHOKER</h2>
+              <p class="preview-copy">JEWELRY</p>
+                <div class="preview-price">₱2,300.00</div>
+            </section></body>
 </html>

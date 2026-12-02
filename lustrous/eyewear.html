@@ -1,8 +1,8 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LUSTROUS | Eyewear</title>
 
     <link rel="stylesheet" href="css/style.css">
@@ -160,7 +160,7 @@
         transform: scale(1.10);
       }
 
-      dialog {
+      .product-preview {
         margin: auto;
         width: min(90vw, 440px);
         max-height: 90vh;
@@ -171,7 +171,7 @@
         color: #111;
       }
 
-      dialog::backdrop {
+      .product-preview::backdrop {
         background: rgb(0 0 0 / 65%);
       }
 
@@ -204,12 +204,12 @@
         object-fit: contain;
       }
 
-      #preview-title {
+      .preview-title {
         margin: 10px 0;
         font: normal 27px "Times New Roman", serif;
       }
 
-      #preview-copy, #preview-price { margin: 8px 0; }
+      .preview-copy, .preview-price { margin: 8px 0; }
 
       @media (prefers-reduced-motion: reduce) {
         .preview, .product-image img, .placeholder-image { transition: none; }
@@ -352,7 +352,7 @@
       <div class="product-grid">
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview Pilot Optical" aria-haspopup="dialog">
+            <button class="product-image quick-view" type="button" aria-label="Preview Pilot Optical" aria-haspopup="dialog" popovertarget="product-1">
               <img src="images/eyewear/pilot%20optical%201000.png" alt="Pilot Optical">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
@@ -372,7 +372,7 @@
 
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview Cat-Eye Sunglasses" aria-haspopup="dialog">
+            <button class="product-image quick-view" type="button" aria-label="Preview Cat-Eye Sunglasses" aria-haspopup="dialog" popovertarget="product-2">
               <img src="images/eyewear/cat-eye%20sunglasses%202%2C500.png" alt="Cat-Eye Sunglasses">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
@@ -392,7 +392,7 @@
 
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview Cateyes Optical" aria-haspopup="dialog">
+            <button class="product-image quick-view" type="button" aria-label="Preview Cateyes Optical" aria-haspopup="dialog" popovertarget="product-3">
               <img src="images/eyewear/cateyes%20optical%202%2C500.png" alt="Cateyes Optical">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
@@ -412,7 +412,7 @@
 
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview Large Square Optical" aria-haspopup="dialog">
+            <button class="product-image quick-view" type="button" aria-label="Preview Large Square Optical" aria-haspopup="dialog" popovertarget="product-4">
               <img src="images/eyewear/large%20square%20optical%201500.png" alt="Large Square Optical">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
@@ -432,7 +432,7 @@
 
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview Circular Tinted Glasses" aria-haspopup="dialog">
+            <button class="product-image quick-view" type="button" aria-label="Preview Circular Tinted Glasses" aria-haspopup="dialog" popovertarget="product-5">
               <img class="blue-round-studio" src="images/eyewear/blue-round-sunglasses-card.svg" alt="Circular Tinted Glasses">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
@@ -452,7 +452,7 @@
 
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview Pennyworth Optical" aria-haspopup="dialog">
+            <button class="product-image quick-view" type="button" aria-label="Preview Pennyworth Optical" aria-haspopup="dialog" popovertarget="product-6">
               <img src="images/eyewear/pennyworth%20optical%201%2C500.png" alt="Pennyworth Optical">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
@@ -472,7 +472,7 @@
 
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview Rectangular Optical" aria-haspopup="dialog">
+            <button class="product-image quick-view" type="button" aria-label="Preview Rectangular Optical" aria-haspopup="dialog" popovertarget="product-7">
               <img src="images/eyewear/rectangular%20optical%203000.png" alt="Rectangular Optical">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
@@ -492,7 +492,7 @@
 
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview Rectangular Sunglasses" aria-haspopup="dialog">
+            <button class="product-image quick-view" type="button" aria-label="Preview Rectangular Sunglasses" aria-haspopup="dialog" popovertarget="product-8">
               <img src="images/eyewear/Rectangular%20sunglasses%203000.png" alt="Rectangular Sunglasses">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
@@ -512,7 +512,7 @@
 
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview Reverie Sunglasses" aria-haspopup="dialog">
+            <button class="product-image quick-view" type="button" aria-label="Preview Reverie Sunglasses" aria-haspopup="dialog" popovertarget="product-9">
               <img src="images/eyewear/reverie%20sunglasses%207000.png" alt="Reverie Sunglasses">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
@@ -532,7 +532,7 @@
 
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" aria-label="Preview Symbole Sunglasses" aria-haspopup="dialog">
+            <button class="product-image quick-view" type="button" aria-label="Preview Symbole Sunglasses" aria-haspopup="dialog" popovertarget="product-10">
               <img src="images/eyewear/symbole%20sunglasses%206000.png" alt="Symbole Sunglasses">
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
@@ -562,47 +562,48 @@
 
       <p style="margin-top: 15px">© 2026 LUSTROUS. ALL RIGHTS RESERVED.</p>
     </footer>
-    <dialog id="product-preview" aria-labelledby="preview-title">
-      <form method="dialog">
-        <button class="preview-close" aria-label="Close preview" autofocus>×</button>
-      </form>
-      <div class="dialog-image"></div>
-      <h2 id="preview-title"></h2>
-      <p id="preview-copy"></p>
-      <p id="preview-price"></p>
-    </dialog>
+    
 
-    <script>
-      const previewDialog = document.querySelector("#product-preview");
-      const previewImage = previewDialog.querySelector(".dialog-image");
-      const previewTitle = previewDialog.querySelector("#preview-title");
-      const previewCopy = previewDialog.querySelector("#preview-copy");
-      const previewPrice = previewDialog.querySelector("#preview-price");
-
-      document.querySelectorAll(".quick-view").forEach((trigger, index) => {
-        trigger.addEventListener("click", () => {
-          const card = trigger.closest(".product-card");
-          const name = card.querySelector(".product-info h2").textContent.trim();
-          const description = (card.querySelector(".description") || card.querySelector(".product-info p"))?.textContent.trim() || "";
-          const price = card.querySelector(".price").textContent.trim();
-          const image = trigger.querySelector("img");
-          previewImage.replaceChildren();
-          if (image) previewImage.append(image.cloneNode());
-          previewTitle.textContent = name || `Pic ${index + 1}`;
-          previewCopy.textContent = description;
-          previewPrice.textContent = price;
-          previewDialog.showModal();
-        });
-      });
-
-      previewDialog.addEventListener("click", (event) => {
-        if (event.target !== previewDialog) return;
-        const bounds = previewDialog.getBoundingClientRect();
-        if (event.clientX < bounds.left || event.clientX > bounds.right ||
-            event.clientY < bounds.top || event.clientY > bounds.bottom) {
-          previewDialog.close();
-        }
-      });
-    </script>
-  </body>
+    
+  <section class="product-preview" popover="auto" id="product-1" role="dialog" aria-labelledby="product-1-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-1" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/eyewear/pilot%20optical%201000.png" alt="Pilot Optical">
+              </div><h2 class="preview-title" id="product-1-title">Pilot Optical</h2>
+              <p class="preview-copy"></p>
+              <div class="preview-price">₱1,000.00</div>
+            </section><section class="product-preview" popover="auto" id="product-2" role="dialog" aria-labelledby="product-2-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-2" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/eyewear/cat-eye%20sunglasses%202%2C500.png" alt="Cat-Eye Sunglasses">
+              </div><h2 class="preview-title" id="product-2-title">Cat-Eye Sunglasses</h2>
+              <p class="preview-copy"></p>
+              <div class="preview-price">₱2,500.00</div>
+            </section><section class="product-preview" popover="auto" id="product-3" role="dialog" aria-labelledby="product-3-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-3" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/eyewear/cateyes%20optical%202%2C500.png" alt="Cateyes Optical">
+              </div><h2 class="preview-title" id="product-3-title">Cateyes Optical</h2>
+              <p class="preview-copy"></p>
+              <div class="preview-price">₱2,500.00</div>
+            </section><section class="product-preview" popover="auto" id="product-4" role="dialog" aria-labelledby="product-4-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-4" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/eyewear/large%20square%20optical%201500.png" alt="Large Square Optical">
+              </div><h2 class="preview-title" id="product-4-title">Large Square Optical</h2>
+              <p class="preview-copy"></p>
+              <div class="preview-price">₱1,500.00</div>
+            </section><section class="product-preview" popover="auto" id="product-5" role="dialog" aria-labelledby="product-5-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-5" popovertargetaction="hide">×</button><div class="dialog-image"><img class="blue-round-studio" src="images/eyewear/blue-round-sunglasses-card.svg" alt="Circular Tinted Glasses">
+              </div><h2 class="preview-title" id="product-5-title">Circular Tinted Glasses</h2>
+              <p class="preview-copy"></p>
+              <div class="preview-price">₱10,000.00</div>
+            </section><section class="product-preview" popover="auto" id="product-6" role="dialog" aria-labelledby="product-6-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-6" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/eyewear/pennyworth%20optical%201%2C500.png" alt="Pennyworth Optical">
+              </div><h2 class="preview-title" id="product-6-title">Pennyworth Optical</h2>
+              <p class="preview-copy"></p>
+              <div class="preview-price">₱1,500.00</div>
+            </section><section class="product-preview" popover="auto" id="product-7" role="dialog" aria-labelledby="product-7-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-7" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/eyewear/rectangular%20optical%203000.png" alt="Rectangular Optical">
+              </div><h2 class="preview-title" id="product-7-title">Rectangular Optical</h2>
+              <p class="preview-copy"></p>
+              <div class="preview-price">₱3,000.00</div>
+            </section><section class="product-preview" popover="auto" id="product-8" role="dialog" aria-labelledby="product-8-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-8" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/eyewear/Rectangular%20sunglasses%203000.png" alt="Rectangular Sunglasses">
+              </div><h2 class="preview-title" id="product-8-title">Rectangular Sunglasses</h2>
+              <p class="preview-copy"></p>
+              <div class="preview-price">₱3,000.00</div>
+            </section><section class="product-preview" popover="auto" id="product-9" role="dialog" aria-labelledby="product-9-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-9" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/eyewear/reverie%20sunglasses%207000.png" alt="Reverie Sunglasses">
+              </div><h2 class="preview-title" id="product-9-title">Reverie Sunglasses</h2>
+              <p class="preview-copy"></p>
+              <div class="preview-price">₱7,000.00</div>
+            </section><section class="product-preview" popover="auto" id="product-10" role="dialog" aria-labelledby="product-10-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-10" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/eyewear/symbole%20sunglasses%206000.png" alt="Symbole Sunglasses">
+              </div><h2 class="preview-title" id="product-10-title">Symbole Sunglasses</h2>
+              <p class="preview-copy"></p>
+              <div class="preview-price">₱6,000.00</div>
+            </section></body>
 </html>

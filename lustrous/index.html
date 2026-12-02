@@ -1,8 +1,8 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
  <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LUSTROUS</title>
 
   <link rel="stylesheet" href="css/style.css">
@@ -722,7 +722,42 @@
     }
    }
    .product-image img.blue-round-studio { object-fit: contain; background: #e8e8e4; }
-  </style>
+  
+   .side-panel { margin: 0; border: 0; inset: 0 auto 0 0; overflow-y: auto; }
+   .side-panel:popover-open { animation: open-menu .45s ease; }
+   .side-panel::backdrop { background: rgb(0 0 0 / 25%); }
+   @keyframes open-menu { from { transform: translateX(-100%); } }
+   .slide { visibility: hidden; }
+   .slide:first-of-type { visibility: visible; }
+   @media (prefers-reduced-motion: no-preference) {
+    .slide { animation: hero-cycle 15s linear infinite; }
+    .slide:nth-of-type(2) { animation-delay: -10s; }
+    .slide:nth-of-type(3) { animation-delay: -5s; }
+    @keyframes hero-cycle {
+     0%, 26% { visibility: visible; opacity: 1; }
+     33.33%, 93% { visibility: hidden; opacity: 0; }
+     100% { visibility: visible; opacity: 1; }
+    }
+    .feature-wheel { animation: wheel-cycle 17.6s ease-in-out infinite; }
+    @keyframes wheel-cycle {
+     0%, 19% { transform: rotate(0deg); }
+     25%, 44% { transform: rotate(-90deg); }
+     50%, 69% { transform: rotate(-180deg); }
+     75%, 94% { transform: rotate(-270deg); }
+     100% { transform: rotate(-360deg); }
+    }
+    .feature-panel { z-index: 2; pointer-events: auto; animation: label-cycle 17.6s linear infinite; }
+    .feature-panel:nth-of-type(2) { animation-delay: -13.2s; }
+    .feature-panel:nth-of-type(3) { animation-delay: -8.8s; }
+    .feature-panel:nth-of-type(4) { animation-delay: -4.4s; }
+    @keyframes label-cycle {
+     0%, 19% { opacity: 1; visibility: visible; }
+     25%, 97% { opacity: 0; visibility: hidden; }
+     100% { opacity: 1; visibility: visible; }
+    }
+    .slideshow:focus-within .slide, .collection-feature:focus-within :is(.feature-panel,.feature-wheel) { animation-play-state: paused; }
+   }
+   @media (prefers-reduced-motion: reduce) { .side-panel:popover-open { animation: none; } }</style>
  <link rel="icon" type="image/png" href="images/home/Favicon.png">
  </head>
 
@@ -731,8 +766,8 @@
   <header>
    <!-- left side -->
    <div class="left-section">
-    <button class="star-button" id="starButton" aria-label="Open navigation menu">
-     <img src="images/home/menustar.png" alt="Menu" />
+    <button class="star-button" id="starButton" aria-label="Open navigation menu" popovertarget="sidePanel">
+     <img src="images/home/menustar.png" alt="Menu">
     </button>
 
     <nav class="left-nav">
@@ -750,30 +785,19 @@
    <div class="right-section">
     <div class="right-icons">
      <!-- SEARCH -->
-     <form class="search-form" id="searchForm">
-      <input type="search" placeholder="Search..." />
-
-      <button type="submit" aria-label="Search">
-       <svg viewBox="0 0 24 24">
-        <circle cx="10.5" cy="10.5" r="7" />
-        <path d="m16 16 5 5" />
-       </svg>
-      </button>
-     </form>
-
-     <!-- profile -->
+     <a href="#category-cards" style="color:inherit">Browse collections</a><!-- profile -->
      <button aria-label="Profile">
-      <svg viewBox="0 0 24 24">
-       <circle cx="12" cy="7" r="4" />
-       <path d="M4 21c0-5 3-8 8-8s8 3 8 8" />
+      <svg viewbox="0 0 24 24">
+       <circle cx="12" cy="7" r="4"></circle>
+       <path d="M4 21c0-5 3-8 8-8s8 3 8 8"></path>
       </svg>
      </button>
 
      <!-- shopping bag -->
      <button aria-label="Shopping bag">
-      <svg viewBox="0 0 24 24">
-       <path d="M5 8h14l-1 13H6L5 8Z" />
-       <path d="M9 8V5a3 3 0 0 1 6 0v3" />
+      <svg viewbox="0 0 24 24">
+       <path d="M5 8h14l-1 13H6L5 8Z"></path>
+       <path d="M9 8V5a3 3 0 0 1 6 0v3"></path>
       </svg>
 
       <span class="bag-count">0</span>
@@ -783,11 +807,11 @@
   </header>
 
   <!-- overlay 4 slide menui -->
-  <div class="overlay" id="overlay"></div>
+  
 
   <!-- slide out menu -->
-  <aside class="side-panel" id="sidePanel">
-   <button class="close-panel" id="closePanel" aria-label="Close menu">×</button>
+  <aside class="side-panel" id="sidePanel" popover="auto">
+   <button class="close-panel" id="closePanel" aria-label="Close menu" popovertarget="sidePanel">×</button>
 
    <nav>
     <a href="eyewear.html">Eyewear</a>
@@ -803,7 +827,7 @@
   <main class="slideshow" id="explore">
    <!-- pic1 w caption -->
    <div class="slide active">
-    <img src="images/home/ae1.jpg" alt="Fashion collection" />
+    <img src="images/home/ae1.jpg" alt="Fashion collection">
 
     <div class="slide-content">
      <h2>BEYOND THE ORDINARY</h2>
@@ -815,8 +839,8 @@
    </div>
 
    <!-- pic2 w caption-->
-   <div class="slide" inert>
-    <img src="images/home/ae2.jpg" alt="Fashion editorial" />
+   <div class="slide">
+    <img src="images/home/ae2.jpg" alt="Fashion editorial">
 
     <div class="slide-content">
      <h2>DEFINE YOUR VISION</h2>
@@ -828,8 +852,8 @@
    </div>
 
    <!-- pic3 w caption -->
-   <div class="slide" inert>
-    <img src="images/home/ae3.jpg" alt="Fashion collection" />
+   <div class="slide">
+    <img src="images/home/ae3.jpg" alt="Fashion collection">
 
     <div class="slide-content">
      <h2>ART IN EVERY DETAIL</h2>
@@ -860,7 +884,7 @@
       </div>
      </div>
     </div>
-    <article class="feature-panel is-active" data-category="eyewear" aria-hidden="false">
+    <article class="feature-panel is-active" data-category="eyewear">
      <h3 class="feature-category">Eyewear</h3>
      <div class="feature-spacer" aria-hidden="true"></div>
      <div class="feature-info">
@@ -869,7 +893,7 @@
       <a href="eyewear.html">View Eyewear</a>
      </div>
     </article>
-    <article class="feature-panel" data-category="jewelry" aria-hidden="true" inert>
+    <article class="feature-panel" data-category="jewelry">
      <h3 class="feature-category">Jewelry</h3>
      <div class="feature-spacer" aria-hidden="true"></div>
      <div class="feature-info">
@@ -878,7 +902,7 @@
       <a href="jewelry.html">View Jewelry</a>
      </div>
     </article>
-    <article class="feature-panel" data-category="headwear" aria-hidden="true" inert>
+    <article class="feature-panel" data-category="headwear">
      <h3 class="feature-category">Headwear</h3>
      <div class="feature-spacer" aria-hidden="true"></div>
      <div class="feature-info">
@@ -887,7 +911,7 @@
       <a href="headwear.html">View Headwear</a>
      </div>
     </article>
-    <article class="feature-panel" data-category="piercings" aria-hidden="true" inert>
+    <article class="feature-panel" data-category="piercings">
      <h3 class="feature-category">Piercings</h3>
      <div class="feature-spacer" aria-hidden="true"></div>
      <div class="feature-info">
@@ -951,118 +975,6 @@
    <p style="margin-top: 15px">© 2026 LUSTROUS. ALL RIGHTS RESERVED.</p>
   </footer>
 
-  <script>
-   /* OPEN AND CLOSE SIDE PANEL */
-
-   const starButton = document.getElementById("starButton");
-   const sidePanel = document.getElementById("sidePanel");
-   const overlay = document.getElementById("overlay");
-   const closePanel = document.getElementById("closePanel");
-
-   function openMenu() {
-    sidePanel.classList.add("open");
-    overlay.classList.add("show");
-   }
-
-   function closeMenu() {
-    sidePanel.classList.remove("open");
-    overlay.classList.remove("show");
-   }
-
-   starButton.addEventListener("click", openMenu);
-   closePanel.addEventListener("click", closeMenu);
-   overlay.addEventListener("click", closeMenu);
-
-   /* sure sure i close my eyes */
-
-   document.querySelectorAll(".side-panel a").forEach((link) => {
-    link.addEventListener("click", closeMenu);
-   });
-
-   /* homepage auto slider */
-
-   const slides = document.querySelectorAll(".slide");
-
-   let currentSlide = 0;
-
-   function nextSlide() {
-    slides[currentSlide].classList.remove("active");
-    slides[currentSlide].inert = true;
-
-    currentSlide = (currentSlide + 1) % slides.length;
-
-    slides[currentSlide].classList.add("active");
-    slides[currentSlide].inert = false;
-   }
-
-   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    setInterval(() => {
-     if (!slides[currentSlide].contains(document.activeElement)) nextSlide();
-    }, 5000);
-   }
-
-   const collectionFeature = document.querySelector(".collection-feature");
-   const featurePanels = Array.from(collectionFeature.querySelectorAll(".feature-panel"));
-   const featureReduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-   const featureWheel = collectionFeature.querySelector(".feature-wheel");
-   const featurePhotos = Array.from(featureWheel.querySelectorAll("img"));
-   let featureIndex = 0;
-   let wheelTurn = 0;
-   let featureLabelTimer;
-   let featureTimer;
-   let featureCleanup;
-
-   function nextFeature() {
-    if (document.hidden || collectionFeature.contains(document.activeElement)) return;
-    const oldPanel = featurePanels[featureIndex];
-    const nextIndex = (featureIndex + 1) % featurePanels.length;
-    const panel = featurePanels[nextIndex];
-    const photo = featurePhotos[nextIndex];
-    if (!photo.complete || !photo.naturalWidth) return;
-
-    clearTimeout(featureCleanup);
-    clearTimeout(featureLabelTimer);
-    wheelTurn -= 90;
-    featureWheel.style.setProperty("--wheel-turn", wheelTurn + "deg");
-    featureIndex = nextIndex;
-
-    // Photos never show, hide, or fade. Only the accompanying text changes.
-    featureLabelTimer = setTimeout(() => {
-     featurePanels.forEach((entry) => entry.classList.remove("is-entering", "is-leaving"));
-     oldPanel.classList.remove("is-active");
-     oldPanel.classList.add("is-leaving");
-     oldPanel.setAttribute("aria-hidden", "true");
-     oldPanel.inert = true;
-     panel.classList.add("is-active", "is-entering");
-     panel.setAttribute("aria-hidden", "false");
-     panel.inert = false;
-     collectionFeature.dataset.category = panel.dataset.category;
-     featureCleanup = setTimeout(() => {
-      oldPanel.classList.remove("is-leaving");
-      panel.classList.remove("is-entering");
-     }, 500);
-    }, 560);
-   }
-
-   function configureFeatureMotion() {
-    clearInterval(featureTimer);
-    if (!featureReduceMotion.matches) featureTimer = setInterval(nextFeature, 4400);
-   }
-
-   featureReduceMotion.addEventListener("change", configureFeatureMotion);
-   configureFeatureMotion();
-
-   /* search */
-
-   document.getElementById("searchForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-
-    const value = this.querySelector("input").value.trim();
-
-    if (value) {
-     console.log("Searching:", value);
-    }
-   });
-  </script>
+  
  </body>
 </html>

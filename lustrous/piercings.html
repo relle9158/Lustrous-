@@ -1,8 +1,8 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LUSTROUS | Piercings</title>
 
     <link rel="stylesheet" href="css/style.css">
@@ -160,7 +160,7 @@
         transform: scale(1.10);
       }
 
-      dialog {
+      .product-preview {
         margin: auto;
         width: min(90vw, 440px);
         max-height: 90vh;
@@ -171,7 +171,7 @@
         color: #111;
       }
 
-      dialog::backdrop {
+      .product-preview::backdrop {
         background: rgb(0 0 0 / 65%);
       }
 
@@ -204,12 +204,12 @@
         object-fit: contain;
       }
 
-      #preview-title {
+      .preview-title {
         margin: 10px 0;
         font: normal 27px "Times New Roman", serif;
       }
 
-      #preview-copy, #preview-price { margin: 8px 0; }
+      .preview-copy, .preview-price { margin: 8px 0; }
 
       @media (prefers-reduced-motion: reduce) {
         .preview, .product-image img, .placeholder-image { transition: none; }
@@ -352,10 +352,9 @@
         <!-- product 1 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" 
-              aria-label="Preview Pave Heart Loop Earrings" aria-haspopup="dialog">
+            <button class="product-image quick-view" type="button" aria-label="Preview Pave Heart Loop Earrings" aria-haspopup="dialog" popovertarget="product-1">
 
-              <img src="images/piercings/p1.png" alt="Pave Heart Loop Earring" />
+              <img src="images/piercings/p1.png" alt="Pave Heart Loop Earring">
               
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
@@ -376,10 +375,9 @@
         <!-- product 2 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" 
-              aria-label="Preview Triple Stone Heart Stud Earrings" aria-haspopup="dialog">
+            <button class="product-image quick-view" type="button" aria-label="Preview Triple Stone Heart Stud Earrings" aria-haspopup="dialog" popovertarget="product-2">
 
-              <img src="images/piercings/p2.png" alt="Triple Stone Heart Stud Earrings" />
+              <img src="images/piercings/p2.png" alt="Triple Stone Heart Stud Earrings">
                 
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
@@ -400,10 +398,9 @@
         <!-- product 3 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" 
-              aria-label="Preview Silver Sanctum Mini Earrings" aria-haspopup="dialog">
+            <button class="product-image quick-view" type="button" aria-label="Preview Silver Sanctum Mini Earrings" aria-haspopup="dialog" popovertarget="product-3">
 
-              <img src="images/piercings/p3.png" alt="Silver Sanctum Mini Earrings" />
+              <img src="images/piercings/p3.png" alt="Silver Sanctum Mini Earrings">
               
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
@@ -424,10 +421,9 @@
         <!-- product 4 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" 
-              aria-label="Preview Saber Earrings" aria-haspopup="dialog">
+            <button class="product-image quick-view" type="button" aria-label="Preview Saber Earrings" aria-haspopup="dialog" popovertarget="product-4">
 
-              <img src="images/piercings/p4.png" alt="Saber Earrings" />
+              <img src="images/piercings/p4.png" alt="Saber Earrings">
               
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
@@ -448,10 +444,9 @@
         <!-- product 5 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" 
-              aria-label="Preview Gold Sanctum Mini Earrings" aria-haspopup="dialog">
+            <button class="product-image quick-view" type="button" aria-label="Preview Gold Sanctum Mini Earrings" aria-haspopup="dialog" popovertarget="product-5">
 
-              <img src="images/piercings/p5.png" alt="Gold Sanctum Mini Earrings" />
+              <img src="images/piercings/p5.png" alt="Gold Sanctum Mini Earrings">
               
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
@@ -472,10 +467,9 @@
         <!-- product 6 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" 
-              aria-label="Preview Bejewelled Sacred Heart Earrings" aria-haspopup="dialog">
+            <button class="product-image quick-view" type="button" aria-label="Preview Bejewelled Sacred Heart Earrings" aria-haspopup="dialog" popovertarget="product-6">
 
-              <img src="images/piercings/p6.png" alt="Bejewelled Sacred Heart Earrings" />
+              <img src="images/piercings/p6.png" alt="Bejewelled Sacred Heart Earrings">
               
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
@@ -496,10 +490,9 @@
         <!-- product 7 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" 
-              aria-label="Preview Syzgy Earrings" aria-haspopup="dialog">
+            <button class="product-image quick-view" type="button" aria-label="Preview Syzgy Earrings" aria-haspopup="dialog" popovertarget="product-7">
 
-              <img src="images/piercings/p7.png" alt="Syzgy Earrings" />
+              <img src="images/piercings/p7.png" alt="Syzgy Earrings">
               
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
@@ -520,10 +513,9 @@
         <!-- product 8 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" 
-              aria-label="Preview Sacred Heart Earrings" aria-haspopup="dialog">
+            <button class="product-image quick-view" type="button" aria-label="Preview Sacred Heart Earrings" aria-haspopup="dialog" popovertarget="product-8">
 
-              <img src="images/piercings/p8.png" alt="Sacred Heart Earrings" />
+              <img src="images/piercings/p8.png" alt="Sacred Heart Earrings">
               
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
@@ -544,10 +536,9 @@
         <!-- product 9 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" 
-              aria-label="Preview Unholy Grail Earrings" aria-haspopup="dialog">
+            <button class="product-image quick-view" type="button" aria-label="Preview Unholy Grail Earrings" aria-haspopup="dialog" popovertarget="product-9">
 
-              <img src="images/piercings/p9.png" alt="Unholy Grail Earrings" />
+              <img src="images/piercings/p9.png" alt="Unholy Grail Earrings">
               
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
@@ -568,10 +559,9 @@
         <!-- product 10 -->
         <div class="product-card">
           <div>
-            <button class="product-image quick-view" type="button" 
-              aria-label="Preview Unholy Grail Hoops Earrings" aria-haspopup="dialog">
+            <button class="product-image quick-view" type="button" aria-label="Preview Unholy Grail Hoops Earrings" aria-haspopup="dialog" popovertarget="product-10">
 
-              <img src="images/piercings/p10.png" alt="Unholy Grail Hoops Earrings" />
+              <img src="images/piercings/p10.png" alt="Unholy Grail Hoops Earrings">
             
               <span class="preview" aria-hidden="true">QUICK VIEW</span>
             </button>
@@ -601,47 +591,58 @@
 
       <p style="margin-top: 15px">© 2026 LUSTROUS. ALL RIGHTS RESERVED.</p>
     </footer>
-    <dialog id="product-preview" aria-labelledby="preview-title">
-      <form method="dialog">
-        <button class="preview-close" aria-label="Close preview" autofocus>×</button>
-      </form>
-      <div class="dialog-image"></div>
-      <h2 id="preview-title"></h2>
-      <p id="preview-copy"></p>
-      <p id="preview-price"></p>
-    </dialog>
+    
 
-    <script>
-      const previewDialog = document.querySelector("#product-preview");
-      const previewImage = previewDialog.querySelector(".dialog-image");
-      const previewTitle = previewDialog.querySelector("#preview-title");
-      const previewCopy = previewDialog.querySelector("#preview-copy");
-      const previewPrice = previewDialog.querySelector("#preview-price");
-
-      document.querySelectorAll(".quick-view").forEach((trigger, index) => {
-        trigger.addEventListener("click", () => {
-          const card = trigger.closest(".product-card");
-          const name = card.querySelector(".product-info h2").textContent.trim();
-          const description = (card.querySelector(".description") || card.querySelector(".product-info p"))?.textContent.trim() || "";
-          const price = card.querySelector(".price").textContent.trim();
-          const image = trigger.querySelector("img");
-          previewImage.replaceChildren();
-          if (image) previewImage.append(image.cloneNode());
-          previewTitle.textContent = name || `Pic ${index + 1}`;
-          previewCopy.textContent = description;
-          previewPrice.textContent = price;
-          previewDialog.showModal();
-        });
-      });
-
-      previewDialog.addEventListener("click", (event) => {
-        if (event.target !== previewDialog) return;
-        const bounds = previewDialog.getBoundingClientRect();
-        if (event.clientX < bounds.left || event.clientX > bounds.right ||
-            event.clientY < bounds.top || event.clientY > bounds.bottom) {
-          previewDialog.close();
-        }
-      });
-    </script>
-  </body>
+    
+  <section class="product-preview" popover="auto" id="product-1" role="dialog" aria-labelledby="product-1-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-1" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/piercings/p1.png" alt="Pave Heart Loop Earring">
+              
+              </div><h2 class="preview-title" id="product-1-title">PAVE HEART LOOP EARRINGS</h2>
+              <p class="preview-copy">EARRINGS</p>
+              <div class="preview-price">₱4,500.00</div>
+            </section><section class="product-preview" popover="auto" id="product-2" role="dialog" aria-labelledby="product-2-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-2" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/piercings/p2.png" alt="Triple Stone Heart Stud Earrings">
+                
+              </div><h2 class="preview-title" id="product-2-title">TRIPLE STONE HEART STUD EARRINGS</h2>
+              <p class="preview-copy">EARRINGS</p>
+              <div class="preview-price">₱2,950.00</div>
+            </section><section class="product-preview" popover="auto" id="product-3" role="dialog" aria-labelledby="product-3-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-3" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/piercings/p3.png" alt="Silver Sanctum Mini Earrings">
+              
+              </div><h2 class="preview-title" id="product-3-title">SILVER SANCTUM MINI EARRINGS</h2>
+              <p class="preview-copy">EARRINGS</p>
+              <div class="preview-price">₱9,300.00</div>
+            </section><section class="product-preview" popover="auto" id="product-4" role="dialog" aria-labelledby="product-4-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-4" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/piercings/p4.png" alt="Saber Earrings">
+              
+              </div><h2 class="preview-title" id="product-4-title">SABER EARRINGS</h2>
+              <p class="preview-copy">EARRINGS</p>
+              <div class="preview-price">₱4,400.00</div>
+            </section><section class="product-preview" popover="auto" id="product-5" role="dialog" aria-labelledby="product-5-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-5" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/piercings/p5.png" alt="Gold Sanctum Mini Earrings">
+              
+              </div><h2 class="preview-title" id="product-5-title">GOLD SANCTUM MINI EARRINGS</h2>
+              <p class="preview-copy">EARRINGS</p>
+              <div class="preview-price">₱9,300.00</div>
+            </section><section class="product-preview" popover="auto" id="product-6" role="dialog" aria-labelledby="product-6-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-6" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/piercings/p6.png" alt="Bejewelled Sacred Heart Earrings">
+              
+              </div><h2 class="preview-title" id="product-6-title">BEJEWELLED SACRED HEART EARRINGS</h2>
+              <p class="preview-copy">EARRINGS</p>
+              <div class="preview-price">₱11,700.00</div>
+            </section><section class="product-preview" popover="auto" id="product-7" role="dialog" aria-labelledby="product-7-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-7" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/piercings/p7.png" alt="Syzgy Earrings">
+              
+              </div><h2 class="preview-title" id="product-7-title">SYZGY EARRINGS</h2>
+              <p class="preview-copy">EARRINGS</p>
+              <div class="preview-price">₱4,700.00</div>
+            </section><section class="product-preview" popover="auto" id="product-8" role="dialog" aria-labelledby="product-8-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-8" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/piercings/p8.png" alt="Sacred Heart Earrings">
+              
+              </div><h2 class="preview-title" id="product-8-title">SACRED HEART EARRINGS</h2>
+              <p class="preview-copy">EARRINGS</p>
+              <div class="preview-price">₱4,400.00</div>
+            </section><section class="product-preview" popover="auto" id="product-9" role="dialog" aria-labelledby="product-9-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-9" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/piercings/p9.png" alt="Unholy Grail Earrings">
+              
+              </div><h2 class="preview-title" id="product-9-title">UNHOLY GRAIL EARRINGS</h2>
+              <p class="preview-copy">EARRINGS</p>
+              <div class="preview-price">₱7,000.00</div>
+            </section><section class="product-preview" popover="auto" id="product-10" role="dialog" aria-labelledby="product-10-title"><button class="preview-close" aria-label="Close preview" popovertarget="product-10" popovertargetaction="hide">×</button><div class="dialog-image"><img src="images/piercings/p10.png" alt="Unholy Grail Hoops Earrings">
+            
+              </div><h2 class="preview-title" id="product-10-title">UNHOLY GRAIL HOOPS EARRINGS</h2>
+              <p class="preview-copy">EARRINGS</p>
+              <div class="preview-price">₱3,800.00</div>
+            </section></body>
 </html>
